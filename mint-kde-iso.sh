@@ -42,7 +42,8 @@ KDE_OPTIONAL="kde-config-sddm kde-config-screenlocker kinfocenter bluedevil plas
   power-profiles-daemon breeze-wallpaper kf6-breeze-icon-theme qt6-wayland qt6-svg-plugins
   qt6-image-formats-plugins kimageformat6-plugins sonnet6-plugins xsettingsd kdialog
   dolphin-plugins ffmpegthumbs kdegraphics-thumbnailers kde-spectacle kate ark okular gwenview
-  kcalc kcharselect partitionmanager filelight skanpage haruna elisa mint-backgrounds-wallpapers"
+  kcalc kcharselect partitionmanager filelight skanpage haruna elisa
+  mint-backgrounds-wallpapers plasma-workspace-wallpapers"
 
 # Amit eltávolítunk (csak azt, ami tényleg fel van telepítve).
 PURGE="cinnamon cinnamon-* gir1.2-cinnamondesktop-* muffin muffin-* nemo nemo-* folder-color-switcher
@@ -150,6 +151,7 @@ Maintainer: local <root@localhost>
 Section: metapackages
 Priority: optional
 Depends: $depends
+Conflicts: desktop-base
 Description: KDE Plasma desktop for Linux Mint (local build)
  Pulls in KDE Plasma and the glue that makes the Mint tools work in it.
 EOF
@@ -485,6 +487,13 @@ set -e
 if [ "$1" = configure ]; then
     touch /etc/linuxmint/info /etc/xdg/kcm-about-distrorc
     /usr/share/linuxmint/adjustments/90-mint-kde-edition.execute
+    # A mint-artwork törlése az indítóképet is kiveszi a választékból, pedig a fájljai megmaradnak.
+    splash=/usr/share/plymouth/themes/mint-logo/mint-logo.plymouth
+    if [ -e "$splash" ] && ! update-alternatives --query default.plymouth 2>/dev/null | grep -qx "Value: $splash"; then
+        update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$splash" 200
+        update-alternatives --set default.plymouth "$splash"
+        if [ -n "$2" ]; then update-initramfs -u || true; fi
+    fi
     # Már telepített rendszeren az indítómenü felirata is frissüljön.
     if [ -n "$2" ] && [ -s /boot/grub/grub.cfg ]; then update-grub || true; fi
 fi
@@ -669,6 +678,11 @@ convert_system() {
     [ -z "$(would_remove autoremove | in_keep)" ] || die "Az autoremove védett csomagot is érintene, leálltam."
     "${APT[@]}" autoremove --purge
 
+    # A Debian hátterei és arculata (desktop-base) nem kell. A maradék beállításfájljával együtt a
+    # névjegy és az indítókép beállítása is elveszhet, ezért a csomagunk még egyszer elvégzi.
+    dpkg --purge desktop-base 2>/dev/null || true
+    dpkg-reconfigure -f noninteractive mint-kde-desktop
+
     # --- Bejelentkezőképernyő és alapértelmezett program
     echo /usr/bin/sddm > /etc/X11/default-display-manager
     ln -sf /usr/lib/systemd/system/sddm.service /etc/systemd/system/display-manager.service
@@ -706,6 +720,7 @@ EOF
     [ -z "$(dpkg --audit)" ] || die "Félig telepített csomagok maradtak (dpkg --audit)."
     apt-get check -q >/dev/null || die "Sérült függőségek maradtak."
     [ -e /usr/share/wayland-sessions/plasma.desktop ] || die "Nincs Plasma-munkamenet."
+    if installed desktop-base; then die "A desktop-base csomag bent maradt."; fi
     grep -qx "EDITION=\"$EDITION\"" /etc/linuxmint/info || die "A kiadás neve nem íródott át."
     if [ -f /root/manifest-remove ]; then filter_live_packages /root/manifest-remove; fi
     echo "Megmaradt Mint-eszközök: $(printf '%s ' "${keep[@]}")"
