@@ -1,0 +1,1078 @@
++ ls -lR r/usr/share/backgrounds r/usr/share/wallpapers
++ head -150
+r/usr/share/backgrounds:
+total 8
+drwxr-xr-x 2 root root 4096 Dec 14 15:06 linuxmint
+drwxr-xr-x 2 root root 4096 Dec 14 15:06 linuxmint-wallpapers
+
+r/usr/share/backgrounds/linuxmint:
+total 10280
+-rw-r--r-- 1 root root  770741 Sep 30 09:54 bookwood_linuxmint.jpg
+-rw-r--r-- 1 root root 1401081 Sep 30 09:54 bookwood_ring.jpg
+lrwxrwxrwx 1 root root      13 Dec  9 12:54 default_background.jpg -> sele_ring.jpg
+-rw-r--r-- 1 root root 1237565 Sep 30 09:54 edesigner_linuxmint.png
+-rw-r--r-- 1 root root 1586255 Dec  9 12:54 ktee_linuxmint.png
+-rw-r--r-- 1 root root  745562 Sep 30 09:54 linuxmint.jpg
+-rw-r--r-- 1 root root  956044 Sep 30 09:54 sele_linuxmint.png
+-rw-r--r-- 1 root root  654797 Sep 30 09:54 sele_linuxmint_center.jpg
+-rw-r--r-- 1 root root  905313 Dec 14 15:06 sele_ring.jpg
+-rw-r--r-- 1 root root  604423 Sep 30 09:54 sele_ring_center.jpg
+-rw-r--r-- 1 root root  728139 Sep 30 09:54 sele_ring_center_green.jpg
+-rw-r--r-- 1 root root  905479 Sep 30 09:54 sele_ring_green.jpg
+
+r/usr/share/backgrounds/linuxmint-wallpapers:
+total 67260
+-rw-r--r-- 1 root root    2809 Nov 20  2024 Credits
+-rw-r--r-- 1 root root  221927 Nov 20  2024 jbaer_wave.jpg
+-rw-r--r-- 1 root root 1458359 Nov 20  2024 jleung_confetti.jpg
+-rw-r--r-- 1 root root 3244638 Nov 20  2024 jpanchal_building.jpg
+-rw-r--r-- 1 root root 5487257 Nov 20  2024 jpanchal_city.jpg
+-rw-r--r-- 1 root root 2741960 Nov 20  2024 jpanchal_cpu.jpg
+-rw-r--r-- 1 root root 1308101 Nov 20  2024 jpanchal_cubes.jpg
+-rw-r--r-- 1 root root 3893713 Nov 20  2024 jpanchal_curved.jpg
+-rw-r--r-- 1 root root  586034 Nov 20  2024 jpanchal_curves.jpg
+-rw-r--r-- 1 root root 1535279 Nov 20  2024 jpanchal_gold.jpg
+-rw-r--r-- 1 root root 2489907 Nov 20  2024 jpanchal_hearts.jpg
+-rw-r--r-- 1 root root 2665764 Nov 20  2024 jpanchal_pipes.jpg
+-rw-r--r-- 1 root root 1223084 Nov 20  2024 jpanchal_square.jpg
+-rw-r--r-- 1 root root 1183921 Nov 20  2024 jpanchal_stripes.jpg
+-rw-r--r-- 1 root root 5307097 Nov 20  2024 jpanchal_wall.jpg
+-rw-r--r-- 1 root root 2485213 Nov 20  2024 jpanchal_waves.jpg
+-rw-r--r-- 1 root root 2503598 Nov 20  2024 jpanchal_white.jpg
+-rw-r--r-- 1 root root  301974 Nov 20  2024 jvasek_xmas_bokeh.jpg
+-rw-r--r-- 1 root root  629149 Nov 20  2024 lzhang_uzumaki.jpg
+-rw-r--r-- 1 root root 1532512 Nov 20  2024 mfakurian_abstract.jpg
+-rw-r--r-- 1 root root  555729 Nov 20  2024 mfakurian_black.jpg
+-rw-r--r-- 1 root root  638787 Nov 20  2024 mfakurian_heart.jpg
+-rw-r--r-- 1 root root  169256 Nov 20  2024 mfakurian_order.jpg
+-rw-r--r-- 1 root root 1673696 Nov 20  2024 mfakurian_silver.jpg
+-rw-r--r-- 1 root root  741503 Nov 20  2024 mpiwnicki_curtain.jpg
+-rw-r--r-- 1 root root 1062473 Nov 20  2024 mpiwnicki_digital_stream.jpg
+-rw-r--r-- 1 root root 1734352 Nov 20  2024 mpiwnicki_light.jpg
+-rw-r--r-- 1 root root 1262028 Nov 20  2024 mpiwnicki_pearl.jpg
+-rw-r--r-- 1 root root  449544 Nov 20  2024 mpiwnicki_sparkling.jpg
+-rw-r--r-- 1 root root 5694094 Nov 20  2024 pczerwinski_3d_render.jpg
+-rw-r--r-- 1 root root 1949976 Nov 20  2024 pczerwinski_pink.jpg
+-rw-r--r-- 1 root root 2665625 Nov 20  2024 pczerwinski_rose.jpg
+-rw-r--r-- 1 root root  347046 Nov 20  2024 porioni_black.jpg
+-rw-r--r-- 1 root root  349267 Nov 20  2024 porioni_dark.jpg
+-rw-r--r-- 1 root root 1063326 Nov 20  2024 porioni_purple_glitter.jpg
+-rw-r--r-- 1 root root  709609 Nov 20  2024 rapciu_baltic.png
+-rw-r--r-- 1 root root  214787 Nov 20  2024 rapciu_dawn.jpg
+-rw-r--r-- 1 root root  451032 Nov 20  2024 rapciu_deeper.png
+-rw-r--r-- 1 root root  489405 Nov 20  2024 rapciu_hiding.png
+-rw-r--r-- 1 root root  103051 Nov 20  2024 rapciu_hope.jpg
+-rw-r--r-- 1 root root  366914 Nov 20  2024 rapciu_pearl.png
+-rw-r--r-- 1 root root  321605 Nov 20  2024 rapciu_sweets.png
+-rw-r--r-- 1 root root  109757 Nov 20  2024 rapciu_winter.jpg
+-rw-r--r-- 1 root root  361970 Nov 20  2024 sayantan_mountains.jpg
+-rw-r--r-- 1 root root  969505 Nov 20  2024 sjohnson_computer_art.jpg
+-rw-r--r-- 1 root root 1044460 Nov 20  2024 sjohnson_snow.jpg
+-rw-r--r-- 1 root root  925065 Nov 20  2024 sjohnson_sphere.jpg
+-rw-r--r-- 1 root root  672892 Nov 20  2024 ssinclair_psychedelic.jpg
+-rw-r--r-- 1 root root  871828 Nov 20  2024 theftiba_blue.jpg
+
+r/usr/share/wallpapers:
+total 184
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 3D Render Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Abstract Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Baltic Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Black Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Blue Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Building Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 CPU Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 City Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Computer Art Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Confetti Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Cubes Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Curtain Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Curved Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Curves Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Dark Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Dawn Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Deeper Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Digital Stream Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Gold Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Heart Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Hearts Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Hiding Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Hope Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Light Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Mountains Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Order Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Pearl Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Pink Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Pipes Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Psychedelic Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Purple Glitter Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Rose Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Silver Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Snow Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Sparkling Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Sphere Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Square Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Stripes Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Sweets Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Uzumaki Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Wall Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Wave Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Waves Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 White Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Winter Wallpapers
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 Xmas Bokeh Wallpapers
+
+r/usr/share/wallpapers/3D Render Wallpapers:
+total 8
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 contents
+-rw-r--r-- 1 root root  181 Nov 20  2024 metadata.desktop
+
+r/usr/share/wallpapers/3D Render Wallpapers/contents:
+total 20
+drwxr-xr-x 2 root root  4096 Dec 14 15:06 images
+-rw-r--r-- 1 root root 14176 Nov 20  2024 screenshot.jpg
+
+r/usr/share/wallpapers/3D Render Wallpapers/contents/images:
+total 4
+lrwxrwxrwx 1 root root 70 Nov 20  2024 6000x4000.jpg -> ../../../../backgrounds/linuxmint-wallpapers/pczerwinski_3d_render.jpg
+
+r/usr/share/wallpapers/Abstract Wallpapers:
+total 8
+drwxr-xr-x 3 root root 4096 Dec 14 15:06 contents
+-rw-r--r-- 1 root root  177 Nov 20  2024 metadata.desktop
+
+r/usr/share/wallpapers/Abstract Wallpapers/contents:
+total 16
+drwxr-xr-x 2 root root  4096 Dec 14 15:06 images
+-rw-r--r-- 1 root root 11856 Nov 20  2024 screenshot.jpg
+
+r/usr/share/wallpapers/Abstract Wallpapers/contents/images:
+total 4
+lrwxrwxrwx 1 root root 67 Nov 20  2024 4096x3112.jpg -> ../../../../backgrounds/linuxmint-wallpapers/mfakurian_abstract.jpg
+
+r/usr/share/wallpapers/Baltic Wallpapers:
+ls: write error: Broken pipe
++ cat r/etc/X11/Xsession.d/99mint r/etc/skel/.gtkrc-2.0 r/usr/share/glib-2.0/schemas/mint-artwork.gschema.override
+# This file is sourced by Xsession(5), not executed.
+
+# Create the user applications directory
+mkdir -p ~/.local/share/applications
+
+if [ "x$DESKTOP_SESSION" = "xmate" ] || [ "x$XDG_SESSION_DESKTOP" = "xmate" ]; then
+    # Workaround clutter issue (LP: #1462445)
+    export CLUTTER_BACKEND=x11
+fi
+
+if [ "x$DESKTOP_SESSION" = "xxfce" ] || [ "x$XDG_SESSION_DESKTOP" = "xxfce" ]; then
+    # Workaround clutter issue (LP: #1462445)
+    export CLUTTER_BACKEND=x11
+
+    # Set Ctrl-Alt-Backspace shortcuts to kill Xorg
+    setxkbmap -option terminate:ctrl_alt_bksp
+fi
+include ".gtkrc-xfce"
+[x.dm.slick-greeter]
+theme-name='Mint-Y-Aqua'
+icon-theme-name='Mint-Y-Sand'
+font-name='Ubuntu 11'
+background='/usr/share/backgrounds/linuxmint/default_background.jpg'
+draw-user-backgrounds=true
+cursor-theme-name='Bibata-Modern-Classic'
+cursor-theme-size=24
+
+[org.onboard]
+theme='/usr/share/mint-artwork/onboard/Nightshade.theme'
+key-label-overrides=['RWIN:Super:', 'LWIN:Super:']
+status-icon-provider='AppIndicator'
+
+[org.onboard.theme-settings]
+key-label-overrides=['RWIN:Super:', 'LWIN:Super:']
+
+[org.blueman.general]
+symbolic-status-icons=true
+
+[org.gnome.desktop.interface]
+cursor-theme='DMZ-White'
+document-font-name="Sans 10"
+font-name="Ubuntu 10"
+gtk-key-theme='Default'
+gtk-theme='Mint-Y-Aqua'
+icon-theme='Mint-Y-Sand'
+monospace-font-name="DejaVu Sans Mono 10"
+toolkit-accessibility=false
+
+[org.gnome.desktop.background]
+color-shading-type="solid"
+picture-options="zoom"
+picture-uri='file:///usr/share/backgrounds/linuxmint/default_background.jpg'
+primary-color="#000000"
+secondary-color="#000000"
+show-desktop-icons=false
+
+[org.gnome.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'
+num-workspaces=4
+theme='Mint-Y'
+titlebar-font="Ubuntu Medium 10"
+titlebar-uses-system-font=false
+
+[org.gnome.desktop.sound]
+event-sounds=false
+input-feedback-sounds=false
+theme-name="LinuxMint"
+
+[org.gnome.gnote]
+use-client-side-decorations='gnome,ubuntu,pop,cinnamon,cinnamon2d,mate,xfce'
+
+[org.gnome.libgnomekbd.keyboard]
+options=['grp\tgrp:win_space_toggle', 'terminate\tterminate:ctrl_alt_bksp']
+
+[org.cinnamon.desktop.interface]
+cursor-theme='Bibata-Modern-Classic'
+gtk-key-theme='Default'
+gtk-theme='Mint-Y-Aqua'
+icon-theme='Mint-Y-Sand'
+menus-have-icons=true
+toolkit-accessibility=false
+font-name="Ubuntu 10"
+scaling-factor=uint32 0
+
+[org.cinnamon.desktop.screensaver]
+font-date="Ubuntu 24"
+font-message="Ubuntu 14"
+font-time="Ubuntu 64"
+
+[org.cinnamon.desktop.background]
+primary-color="#000000"
+secondary-color="#000000"
+color-shading-type="solid"
+picture-uri='file:///usr/share/backgrounds/linuxmint/default_background.jpg'
+picture-options="zoom"
+
+[org.cinnamon.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'
+num-workspaces=4
+theme='Mint-Y'
+titlebar-font="Ubuntu Medium 10"
+titlebar-uses-system-font=false
+
+[org.cinnamon.settings-daemon.plugins.xsettings]
+hinting="slight"
+menus-have-icons=true
+
+[org.cinnamon.settings-daemon.plugins.power]
+button-power="interactive"
+lock-on-suspend=true
+
+[org.cinnamon.theme]
+name='Mint-Y-Dark-Aqua'
+
+[org.cinnamon]
+panel-scale-text-icons=true
+workspace-expo-view-as-grid=true
+app-menu-icon-name="linuxmint-logo-ring-symbolic"
+system-icon="linuxmint-logo-ring-symbolic"
+
+[org.cinnamon.sounds]
+close-file="/usr/share/mint-artwork/sounds/close.oga"
+login-file="/usr/share/mint-artwork/sounds/login.oga"
+logout-file="/usr/share/mint-artwork/sounds/logout.ogg"
+map-file="/usr/share/mint-artwork/sounds/map.oga"
+maximize-file="/usr/share/mint-artwork/sounds/maximize.oga"
+minimize-file="/usr/share/mint-artwork/sounds/minimize.oga"
+notification-file="/usr/share/mint-artwork/sounds/notification.oga"
+plug-file="/usr/share/mint-artwork/sounds/plug.oga"
+switch-file="/usr/share/mint-artwork/sounds/switch.oga"
+tile-file="/usr/share/mint-artwork/sounds/tile.oga"
+unmaximize-file="/usr/share/mint-artwork/sounds/unmaximize.oga"
+unplug-file="/usr/share/mint-artwork/sounds/unplug.oga"
+close-enabled=false
+login-enabled=true
+logout-enabled=true
+map-enabled=false
+maximize-enabled=false
+minimize-enabled=false
+notification-enabled=true
+plug-enabled=true
+switch-enabled=true
+tile-enabled=true
+unmaximize-enabled=false
+unplug-enabled=true
+
+[org.cinnamon.desktop.sound]
+event-sounds=false
+input-feedback-sounds=false
+theme-name="LinuxMint"
+volume-sound-enabled=true
+volume-sound-file="/usr/share/mint-artwork/sounds/volume.oga"
+
+[org.cinnamon.desktop.session]
+session-manager-uses-logind=true
+settings-daemon-uses-logind=true
+
+[org.cinnamon.desktop.input-sources]
+xkb-options=['terminate:ctrl_alt_bksp']
+
+[org.nemo.desktop]
+computer-icon-visible=false
+home-icon-visible=false
+network-icon-visible=false
+trash-icon-visible=false
+font="Ubuntu 10"
+volumes-visible=true
+
+[org.nemo.window-state]
+start-with-status-bar=true
+
+[org.nemo.preferences]
+thumbnail-limit=34359738368
+bulk-rename-tool=b'bulky'
+open-as-root-method="pkexec"
+
+[org.mate.interface]
+buttons-have-icons=false
+document-font-name="Sans 10"
+enable-animations=false
+font-name="Ubuntu 10"
+gtk-theme="Mint-Y-Aqua"
+icon-theme="Mint-Y-Sand"
+menus-have-icons=true
+monospace-font-name="Monospace 10"
+
+[org.mate.background]
+color-shading-type="solid"
+picture-filename="/usr/share/backgrounds/linuxmint/default_background.jpg"
+picture-options="zoom"
+primary-color="#000000000000"
+secondary-color="#000000000000"
+show-desktop-icons=true
+
+[org.mate.font-rendering]
+antialiasing="rgba"
+dpi=96.0
+hinting="slight"
+rgba-order="rgb"
+
+[org.mate.sound]
+theme-name="LinuxMint"
+
+[org.mate.caja.desktop]
+computer-icon-visible=false
+home-icon-visible=false
+trash-icon-visible=false
+network-icon-visible=false
+font="Ubuntu 10"
+volumes-visible=true
+
+[org.mate.caja.preferences]
+background-color="#ffffff"
+background-set=false
+enable-delete=true
+preview-sound="never"
+show-icon-text="never"
+show-image-thumbnails="always"
+thumbnail-limit=4294967295
+
+[org.mate.caja.window-state]
+start-with-toolbar=false
+
+[org.mate.Marco.general]
+button-layout=":minimize,maximize,close"
+center-new-windows=true
+compositing-manager=true
+num-workspaces=4
+theme="Mint-Y"
+
+[org.mate.NotificationDaemon]
+popup-location="top_right"
+theme="coco"
+
+[org.mate.peripherals-touchpad]
+natural-scroll=true
+tap-to-click=true
+two-finger-click=3
+three-finger-click=2
+
+[org.mate.peripherals-keyboard-xkb.kbd]
+options=['grp\tgrp:win_space_toggle', 'terminate\tterminate:ctrl_alt_bksp']
+
+[org.mate.peripherals-mouse]
+cursor-theme="Bibata-Modern-Classic"
+
+[org.mate.Marco.general]
+titlebar-font="Ubuntu Medium 10"
+
+[org.mate.Marco.global-keybindings]
+run-command-terminal="<Primary><Alt>t"
+
+[org.mate.power-manager]
+icon-policy='present'
+notify-low-capacity=false
+
+[org.mate.panel]
+default-layout='mint'
+enable-sni-support=false
+
+[org.mate.panel.applet.multiload]
+system-monitor='org.x.superlight.desktop'
+
+[org.mate.applications-calculator]
+exec='gnome-calculator'
+
+[org.mate.applications-at-mobility]
+exec='onboard'
+
+[org.mate.applications-messenger]
+exec='hexchat'
+
+[org.mate.SettingsDaemon.plugins.media-keys]
+magnifier='<Alt><Mod4>m'
+screenreader='<Alt><Mod4>s'
+on-screen-keyboard='<Alt><Mod4>k'
+
+[org.gtk.Settings.FileChooser]
+sort-directories-first=true
+startup-mode='cwd'
+
+[io.github.celluloid-player.Celluloid]
+mpv-options='hwdec=yes'
+
+[org.x.velocitty]
+palette='Mint'
++ cat r/usr/share/cinnamon-background-properties/linuxmint.xml
+<?xml version="1.0"?>
+<!DOCTYPE wallpapers SYSTEM "cinnamon-wp-list.dtd">
+<wallpapers>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/linuxmint.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>eDesigner</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/edesigner_linuxmint.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>eDesigner</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/sele_ring.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Sele</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/sele_ring_center.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Sele</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/sele_ring_green.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Sele</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/sele_ring_center_green.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Sele</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/sele_linuxmint.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Sele</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/sele_linuxmint_center.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Sele</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/bookwood_ring.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Bookwood</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/bookwood_linuxmint.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Bookwood</artist>
+</wallpaper>
+
+<wallpaper deleted="false">
+    <name>Linux Mint</name>
+    <filename>/usr/share/backgrounds/linuxmint/ktee_linuxmint.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+    <artist>Kevin Tee</artist>
+</wallpaper>
+
+</wallpapers>
++ sudo chroot r sh -c 'dpkg -S /usr/share/backgrounds/*; dpkg -l | grep -iE "background|wallpaper|artwork"'
+mint-artwork: /usr/share/backgrounds/linuxmint
+mint-backgrounds-wallpapers: /usr/share/backgrounds/linuxmint-wallpapers
+ii  clockenstein-daemon                              2.0.9                                        all          Background service for Clockenstein
+ii  libgpod4t64:amd64                                0.8.3-23                                     amd64        library to read and write songs and artwork to an iPod
+ii  mint-artwork                                     2.0.1                                        all          Linux Mint Artwork and Resources
+ii  mint-backgrounds-wallpapers                      1.0                                          all          Desktop backgrounds - Wallpapers
++ sudo chroot r apt-get update -q
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main i386 Packages [420 kB]
+Ign:6 http://packages.linuxmint.com adrien InRelease
+Get:7 http://packages.linuxmint.com adrien Release [27.6 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1089 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [238 kB]
+Get:10 http://packages.linuxmint.com adrien Release.gpg [833 B]
+Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [788 kB]
+Get:13 http://packages.linuxmint.com adrien/main i386 Packages [19.8 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe i386 Packages [546 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [817 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [34.4 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+Get:21 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1060 B]
+Get:22 http://packages.linuxmint.com adrien/main amd64 Packages [20.4 kB]
+Get:23 http://packages.linuxmint.com adrien/upstream i386 Packages [17.2 kB]
+Get:24 http://packages.linuxmint.com adrien/upstream amd64 Packages [47.9 kB]
+Get:25 http://packages.linuxmint.com adrien/backport amd64 Packages [26.1 kB]
+Get:26 http://packages.linuxmint.com adrien/backport i386 Packages [6056 B]
+Get:27 http://security.ubuntu.com/ubuntu resolute-security/main i386 Packages [312 kB]
+Get:28 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [872 kB]
+Get:29 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [192 kB]
+Get:30 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.6 kB]
+Get:31 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [689 kB]
+Get:32 http://security.ubuntu.com/ubuntu resolute-security/restricted Translation-en [148 kB]
+Get:33 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [628 kB]
+Get:34 http://security.ubuntu.com/ubuntu resolute-security/universe i386 Packages [473 kB]
+Get:35 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+Get:36 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.6 kB]
+Get:37 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [44.5 kB]
+Get:38 http://security.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+Fetched 8792 kB in 2s (4761 kB/s)
+Reading package lists...
++ sudo chroot r apt-cache policy mint-backgrounds-adrien mint-artwork plasma-workspace-wallpapers gir1.2-dbusmenu-gtk3-0.4
+mint-artwork:
+  Installed: 2.0.1
+  Candidate: 2.0.1
+  Version table:
+ *** 2.0.1 500
+        500 http://packages.linuxmint.com adrien/main amd64 Packages
+        500 http://packages.linuxmint.com adrien/main i386 Packages
+        100 /var/lib/dpkg/status
+plasma-workspace-wallpapers:
+  Installed: (none)
+  Candidate: 4:6.6.4-0ubuntu1
+  Version table:
+     4:6.6.4-0ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+        500 http://archive.ubuntu.com/ubuntu resolute/universe i386 Packages
+gir1.2-dbusmenu-gtk3-0.4:
+  Installed: (none)
+  Candidate: 18.10.20180917~bzr492+repack1-4build1
+  Version table:
+     18.10.20180917~bzr492+repack1-4build1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages
++ sudo chroot r apt-cache search --names-only 'background|wallpaper'
+mint-backgrounds-maya - The desktop backgrounds for Linux Mint 13 Maya
+mint-backgrounds-nadia - The desktop backgrounds for Linux Mint 14 Nadia
+mint-backgrounds-olivia - The desktop backgrounds for Linux Mint 15 Olivia
+mint-backgrounds-petra - The desktop backgrounds for Linux Mint 16 Petra
+mint-backgrounds-qiana - The desktop backgrounds for Linux Mint 17 Qiana
+mint-backgrounds-rafaela - The desktop backgrounds for Linux Mint 17.2 Rafaela
+mint-backgrounds-rebecca - The desktop backgrounds for Linux Mint 17.1 Rebecca
+mint-backgrounds-retro - Backgrounds from early versions of Linux Mint
+mint-backgrounds-rosa - The desktop backgrounds for Linux Mint 17.3 Rosa
+mint-backgrounds-sarah - The desktop backgrounds for Linux Mint 18 Sarah
+mint-backgrounds-serena - The desktop backgrounds for Linux Mint 18.1 Serena
+mint-backgrounds-sonya - The desktop backgrounds for Linux Mint 18.2 Sonya
+mint-backgrounds-sylvia - The desktop backgrounds for Linux Mint 18.3 Sylvia
+mint-backgrounds-tara - The desktop backgrounds for Linux Mint 19 Tara
+mint-backgrounds-tessa - The desktop backgrounds for Linux Mint 19.1 Tessa
+mint-backgrounds-tina - The desktop backgrounds for Linux Mint 19.2 Tina
+mint-backgrounds-tricia - The desktop backgrounds for Linux Mint 19.3 Tricia
+mint-backgrounds-ulyana - The desktop backgrounds for Linux Mint 20 Ulyana
+mint-backgrounds-ulyssa - The desktop backgrounds for Linux Mint 20.1 Ulyssa
+mint-backgrounds-uma - The desktop backgrounds for Linux Mint 20.2 Uma
+mint-backgrounds-una - The desktop backgrounds for Linux Mint 20.3 Una
+mint-backgrounds-vanessa - The desktop backgrounds for Linux Mint 21 Vanessa
+mint-backgrounds-vera - The desktop backgrounds for Linux Mint 21.1 Vera
+mint-backgrounds-victoria - The desktop backgrounds for Linux Mint 21.2 Victoria
+mint-backgrounds-virginia - The desktop backgrounds for Linux Mint 21.3 Virginia
+mint-backgrounds-wallpapers - Desktop backgrounds - Wallpapers
+mint-backgrounds-wilma - The desktop backgrounds for Linux Mint 22 Wilma
+ubuntu-wallpapers - Ubuntu Wallpapers
+ubuntu-wallpapers-resolute - Ubuntu 26.04 Wallpapers
+breeze-wallpaper - Default Plasma wallpaper
+budgie-backgrounds - Default set of background images for the Budgie Desktop
+budgie-wallpapers - Wallpapers for Ubuntu Budgie
+budgie-wallpapers-artful - Ubuntu Budgie 17.10 Wallpapers
+budgie-wallpapers-bionic - Ubuntu Budgie 18.04 Wallpapers
+budgie-wallpapers-cosmic - Ubuntu Budgie 18.10 Wallpapers
+budgie-wallpapers-disco - Ubuntu Budgie 19.04 Wallpapers
+budgie-wallpapers-eoan - Ubuntu Budgie 19.10 Wallpapers
+budgie-wallpapers-focal - Ubuntu Budgie 20.04 Wallpapers
+budgie-wallpapers-groovy - Ubuntu Budgie 20.10 Wallpapers
+budgie-wallpapers-hirsute - Ubuntu Budgie 21.04 Wallpapers
+budgie-wallpapers-impish - Ubuntu Budgie 21.10 Wallpapers
+budgie-wallpapers-jammy - Ubuntu Budgie 22.04 Wallpapers
+budgie-wallpapers-kinetic - Ubuntu Budgie 22.10 Wallpapers
+budgie-wallpapers-lunar - Ubuntu Budgie 23.04 Wallpapers
+budgie-wallpapers-mantic - Ubuntu Budgie 23.10 Wallpapers
+budgie-wallpapers-noble - Ubuntu Budgie 24.04 Wallpapers
+budgie-wallpapers-plucky - Ubuntu Budgie 25.04 Wallpapers
+budgie-wallpapers-resolute - Ubuntu Budgie 26.04 Wallpapers
+budgie-wallpapers-xenial - budgie-remix 16.04.1 Wallpapers
+budgie-wallpapers-yakkety - budgie-remix 16.10 Wallpapers
+budgie-wallpapers-zesty - Ubuntu Budgie 17.04 Wallpapers
+budgie-workspace-wallpaper-applet - transitional package
+budgie-workspace-wallpaper-widget - Raven Widget providing per workspace wallpaper
+caja-wallpaper - Allows one to quickly set a wallpaper from folders
+edgy-community-wallpapers - Edgy Community Wallpapers
+edgy-wallpapers - Edgy Wallpapers
+edubuntu-wallpapers - Wallpapers included in Edubuntu
+edubuntu-wallpapers-legacy - Wallpapers formerly included in Edubuntu
+edubuntu-wallpapers-lunar - Wallpapers formerly included in Edubuntu
+eog-plugin-fullscreen-background - Fullscreen Background plugin for GNOME Image Viewer
+eterm - Enlightened Terminal Emulator
+feisty-wallpapers - Feisty Wallpapers
+gnome-backgrounds - Set of backgrounds packaged with the GNOME desktop
+gutsy-wallpapers - Gutsy Wallpapers
+hyprland-backgrounds - Set of backgrounds packaged with the hyprland Wayland compositor
+kubuntu-wallpapers - A collection of Kubuntu wallpapers for Resolute Raccoon.
+libghc-xmonad-wallpaper-dev - xmonad wallpaper extension
+libghc-xmonad-wallpaper-doc - xmonad wallpaper extension; documentation
+libghc-xmonad-wallpaper-prof - xmonad wallpaper extension; profiling libraries
+libkdynamicwallpaper-dev - Dynamic Wallpaper Engine for Plasma (development files)
+libkdynamicwallpaper4 - Dynamic Wallpaper Engine for Plasma (shared libraries)
+libproc-background-perl - generic interface for Unix and Win32 background process management
+librust-jemalloc-sys-dev - Rust FFI bindings to jemalloc - Rust source code
+librust-log4rs-dev - Highly configurable multi-output logging implementation for the `log` facade - Rust source code
+librust-tikv-jemalloc-sys-dev - Rust FFI bindings to jemalloc - Rust source code
+librust-tikv-jemallocator-dev - Rust allocator backed by jemalloc - Rust source code
+lomiri-wallpapers - Wallpapers for the Lomiri Operating Environment
+lomiri-wallpapers-16.04 - Lomiri Wallpapers (as shipped with Ubuntu Touch 16.04)
+lomiri-wallpapers-20.04 - Lomiri Wallpapers (as shipped with Ubuntu Touch 20.04)
+mate-backgrounds - Set of backgrounds packaged with the MATE Desktop Environment
+peace-wallpapers - Peace look - Wallpapers
+peony-set-wallpaper - Peony plugin for setting images as wallpaper
+phosh-wallpapers - Wallpapers for Phosh
+plasma-wallpaper-dynamic - Dynamic Wallpaper Engine for Plasma
+plasma-wallpapers-addons - additional wallpaper plugins for Plasma 6
+plasma-workspace-wallpapers - Wallpapers for Plasma 6
+sway-backgrounds - Set of backgrounds packaged with the sway window manager
+tropic-wallpapers - Tropic look - Wallpapers
+ubuntu-gnome-wallpapers - Ubuntu GNOME Wallpapers
+ubuntu-gnome-wallpapers-trusty - Ubuntu GNOME 14.04 Wallpapers
+ubuntu-gnome-wallpapers-utopic - Ubuntu GNOME 14.10 Wallpapers
+ubuntu-gnome-wallpapers-xenial - Ubuntu GNOME 16.04 Wallpapers
+ubuntu-gnome-wallpapers-yakkety - Ubuntu GNOME 16.10 Wallpapers
+ubuntu-mate-wallpapers - Wallpaper and background images for Ubuntu MATE
+ubuntu-mate-wallpapers-artful - Ubuntu MATE 17.10 Wallpapers
+ubuntu-mate-wallpapers-bionic - Ubuntu MATE 18.04 Wallpapers
+ubuntu-mate-wallpapers-common - Common Ubuntu MATE wallpapers
+ubuntu-mate-wallpapers-complete - Complete set of all Ubuntu MATE wallpapers
+ubuntu-mate-wallpapers-cosmic - Ubuntu MATE 18.10 Wallpapers
+ubuntu-mate-wallpapers-disco - Ubuntu MATE 19.04 Wallpapers
+ubuntu-mate-wallpapers-eoan - Ubuntu MATE 19.10 Wallpapers
+ubuntu-mate-wallpapers-focal - Ubuntu MATE 20.04 Wallpapers
+ubuntu-mate-wallpapers-groovy - Ubuntu MATE 20.10 Wallpapers
+ubuntu-mate-wallpapers-hirsute - Ubuntu MATE 21.04 Wallpapers
+ubuntu-mate-wallpapers-impish - Ubuntu MATE 21.10 Wallpapers
+ubuntu-mate-wallpapers-jammy - Ubuntu MATE 22.04 Wallpapers
+ubuntu-mate-wallpapers-kinetic - Ubuntu MATE 22.10 Wallpapers
+ubuntu-mate-wallpapers-legacy - Legacy Ubuntu MATE wallpapers
+ubuntu-mate-wallpapers-lunar - Ubuntu MATE 23.04 Wallpapers
+ubuntu-mate-wallpapers-mantic - Ubuntu MATE 23.10 Wallpapers
+ubuntu-mate-wallpapers-noble - Ubuntu MATE 24.04 Wallpapers
+ubuntu-mate-wallpapers-oracular - Ubuntu MATE 24.10 Wallpapers
+ubuntu-mate-wallpapers-photos - Selection of photos for Ubuntu MATE wallpapers
+ubuntu-mate-wallpapers-utopic - Ubuntu MATE 14.10 Wallpapers
+ubuntu-mate-wallpapers-vivid - Ubuntu MATE 15.04 Wallpapers
+ubuntu-mate-wallpapers-wily - Ubuntu MATE 15.10 Wallpapers
+ubuntu-mate-wallpapers-xenial - Ubuntu MATE 16.04 Wallpapers
+ubuntu-mate-wallpapers-yakkety - Ubuntu MATE 16.10 Wallpapers
+ubuntu-mate-wallpapers-zesty - Ubuntu MATE 17.04 Wallpapers
+ubuntu-unity-backgrounds - Default backgrounds in Ubuntu Unity
+ubuntu-wallpapers-artful - Ubuntu 17.10 Wallpapers
+ubuntu-wallpapers-bionic - Ubuntu 18.04 Wallpapers
+ubuntu-wallpapers-cosmic - Ubuntu 18.10 Wallpapers
+ubuntu-wallpapers-disco - Ubuntu 19.04 Wallpapers
+ubuntu-wallpapers-eoan - Ubuntu 19.10 Wallpapers
+ubuntu-wallpapers-focal - Ubuntu 20.04 Wallpapers
+ubuntu-wallpapers-groovy - Ubuntu 20.10 Wallpapers
+ubuntu-wallpapers-groovy-raspi - Ubuntu 20.10 Wallpapers - Raspberry Pi
+ubuntu-wallpapers-hirsute - Ubuntu 21.04 Wallpapers
+ubuntu-wallpapers-impish - Ubuntu 21.10 Wallpapers
+ubuntu-wallpapers-jammy - Ubuntu 22.04 Wallpapers
+ubuntu-wallpapers-karmic - Ubuntu 9.10 Wallpapers
+ubuntu-wallpapers-kinetic - Ubuntu 22.10 Wallpapers
+ubuntu-wallpapers-lts-legacy - Ubuntu LTSes Wallpapers
+ubuntu-wallpapers-lucid - Ubuntu 10.04 Wallpapers
+ubuntu-wallpapers-lunar - Ubuntu 23.04 Wallpapers
+ubuntu-wallpapers-mantic - Ubuntu 23.10 Wallpapers
+ubuntu-wallpapers-maverick - Ubuntu 10.10 Wallpapers
+ubuntu-wallpapers-natty - Ubuntu 11.04 Wallpapers
+ubuntu-wallpapers-noble - Ubuntu 24.04 Wallpapers
+ubuntu-wallpapers-oneiric - Ubuntu 11.10 Wallpapers
+ubuntu-wallpapers-oracular - Ubuntu 24.10 Wallpapers
+ubuntu-wallpapers-plucky - Ubuntu 25.04 Wallpapers
+ubuntu-wallpapers-precise - Ubuntu 12.04 Wallpapers
+ubuntu-wallpapers-quantal - Ubuntu 12.10 Wallpapers
+ubuntu-wallpapers-questing - Ubuntu 25.10 Wallpapers
+ubuntu-wallpapers-raring - Ubuntu 13.04 Wallpapers
+ubuntu-wallpapers-saucy - Ubuntu 13.10 Wallpapers
+ubuntu-wallpapers-trusty - Ubuntu 14.04 Wallpapers
+ubuntu-wallpapers-utopic - Ubuntu 14.10 Wallpapers
+ubuntu-wallpapers-vivid - Ubuntu 15.04 Wallpapers
+ubuntu-wallpapers-wily - Ubuntu 15.10 Wallpapers
+ubuntu-wallpapers-xenial - Ubuntu 16.04 Wallpapers
+ubuntu-wallpapers-yakkety - Ubuntu 16.10 Wallpapers
+ubuntu-wallpapers-zesty - Ubuntu 17.04 Wallpapers
+ubuntucinnamon-wallpapers - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop
+ubuntucinnamon-wallpapers-eoan - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (19.10 release)
+ubuntucinnamon-wallpapers-focal - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (20.04 release)
+ubuntucinnamon-wallpapers-groovy - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (20.10 release)
+ubuntucinnamon-wallpapers-hirsute - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (21.04 release)
+ubuntucinnamon-wallpapers-impish - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (21.10 release)
+ubuntucinnamon-wallpapers-jammy - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (22.04 release)
+ubuntucinnamon-wallpapers-kinetic - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (22.10 release)
+ubuntucinnamon-wallpapers-lunar - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (23.04 release)
+ubuntucinnamon-wallpapers-mantic - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (23.10 release)
+ubuntucinnamon-wallpapers-noble - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (24.04 release)
+ubuntucinnamon-wallpapers-oracular - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (24.10 release)
+ubuntucinnamon-wallpapers-plucky - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (25.04 release)
+ubuntucinnamon-wallpapers-questing - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (25.10 release)
+ubuntucinnamon-wallpapers-resolute - Elegant and modern wallpapers for the Ubuntu Cinnamon desktop (26.04 release)
+ubuntukylin-wallpapers - Ubuntu Kylin Wallpapers
+ubuntukylin-wallpapers-artful - Ubuntu Kylin 17.10 Wallpapers
+ubuntukylin-wallpapers-bionic - Ubuntu Kylin 18.04 Wallpapers
+ubuntukylin-wallpapers-cosmic - Ubuntu Kylin 18.10 Wallpapers
+ubuntukylin-wallpapers-disco - Ubuntu Kylin 19.04 Wallpapers
+ubuntukylin-wallpapers-eoan - Ubuntu Kylin 19.10 Wallpapers
+ubuntukylin-wallpapers-focal - Ubuntu Kylin 20.04 Wallpapers
+ubuntukylin-wallpapers-groovy - Ubuntu Kylin 20.10 Wallpapers
+ubuntukylin-wallpapers-noble - Ubuntu Kylin 24.04 wallpaper
+ubuntukylin-wallpapers-questing - Ubuntu Kylin 25.10 wallpaper
+ubuntukylin-wallpapers-resolute - Ubuntu Kylin 26.04 wallpaper
+ubuntukylin-wallpapers-saucy - Ubuntu Kylin 13.10 Wallpapers
+ubuntukylin-wallpapers-trusty - Ubuntu Kylin 14.04 Wallpapers
+ubuntukylin-wallpapers-utopic - Ubuntu Kylin 14.10 Wallpapers
+ubuntukylin-wallpapers-vivid - Ubuntu Kylin 15.04 Wallpapers
+ubuntukylin-wallpapers-wily - Ubuntu Kylin 15.10 Wallpapers
+ubuntukylin-wallpapers-xenial - Ubuntu Kylin 16.04 Wallpapers
+ubuntukylin-wallpapers-yakkety - Ubuntu Kylin 16.10 Wallpapers
+ubuntukylin-wallpapers-zesty - Ubuntu Kylin 17.04 Wallpapers
+ubuntustudio-wallpapers - Ubuntu Studio - Wallpapers (Meta/Current)
+ubuntustudio-wallpapers-bionic - Ubuntu Studio - Wallpapers (Bionic)
+ubuntustudio-wallpapers-cosmic - Ubuntu Studio - Wallpapers (Cosmic)
+ubuntustudio-wallpapers-disco - Ubuntu Studio - Wallpapers (Disco)
+ubuntustudio-wallpapers-eoan - Ubuntu Studio - Wallpapers (Eoan)
+ubuntustudio-wallpapers-focal - Ubuntu Studio - Wallpapers (Focal)
+ubuntustudio-wallpapers-jammy - Ubuntu Studio - Wallpapers (Jammy)
+ubuntustudio-wallpapers-kinetic - Ubuntu Studio - Wallpapers (Kinetic)
+ubuntustudio-wallpapers-legacy - Ubuntu Studio - Wallpapers (Legacy)
+ubuntustudio-wallpapers-lunar - Ubuntu Studio - Wallpapers (Lunar)
+ubuntustudio-wallpapers-mantic - Ubuntu Studio - Wallpapers (Mantic)
+ubuntustudio-wallpapers-noble - Ubuntu Studio - Wallpapers (Noble)
+ubuntustudio-wallpapers-oracular - Ubuntu Studio - Wallpapers (Noble)
+ubuntustudio-wallpapers-plucky - Ubuntu Studio - Wallpapers (Plucky)
+ubuntustudio-wallpapers-questing - Ubuntu Studio - Wallpapers (Questing)
+ubuntustudio-wallpapers-resolute - Ubuntu Studio - Wallpapers (Resolute)
+ubuntustudio-wallpapers-xenial - Ubuntu Studio - Wallpapers (Xenial)
+ukui-wallpapers - Wallpapers for UKUI desktop environment
+xubuntu-community-wallpapers - Xubuntu community wallpapers
+xubuntu-community-wallpapers-bionic - Xubuntu community wallpapers (Bionic)
+xubuntu-community-wallpapers-focal - Xubuntu community wallpapers (Focal)
+xubuntu-community-wallpapers-jammy - Xubuntu community wallpapers (Jammy)
+xubuntu-community-wallpapers-resolute - Xubuntu community wallpapers (Resolute)
+xubuntu-community-wallpapers-trusty - Xubuntu community wallpapers (Trusty)
+xubuntu-community-wallpapers-xenial - Xubuntu community wallpapers (Xenial)
+xubuntu-wallpapers - Xubuntu desktop wallpapers
+xubuntu-wallpapers-bionic - Xubuntu desktop wallpapers (Bionic)
+xubuntu-wallpapers-dapper - Xubuntu desktop wallpapers (Dapper)
+xubuntu-wallpapers-focal - Xubuntu desktop wallpapers (Focal)
+xubuntu-wallpapers-hardy - Xubuntu desktop wallpapers (Hardy)
+xubuntu-wallpapers-jammy - Xubuntu desktop wallpapers (Jammy)
+xubuntu-wallpapers-lucid - Xubuntu desktop wallpapers (Lucid)
+xubuntu-wallpapers-noble - Xubuntu desktop wallpapers (Noble)
+xubuntu-wallpapers-precise - Xubuntu desktop wallpapers (Precise)
+xubuntu-wallpapers-trusty - Xubuntu desktop wallpapers (Trusty)
+xubuntu-wallpapers-xenial - Xubuntu desktop wallpapers (Xenial)
+xwallpaper - utility for setting image files as X wallpaper
++ sudo chroot r apt-cache show 'mint-backgrounds-*'
++ grep -E '^(Package|Version|Installed-Size|Size|Depends|Description)'
+Package: mint-backgrounds-maya
+Version: 1.5
+Installed-Size: 16874
+Size: 16022844
+Description: The desktop backgrounds for Linux Mint 13 Maya
+Description-md5: 
+Package: mint-backgrounds-nadia
+Version: 1.4
+Installed-Size: 16462
+Size: 16430996
+Description: The desktop backgrounds for Linux Mint 14 Nadia
+Description-md5: 
+Package: mint-backgrounds-olivia
+Version: 1.7
+Installed-Size: 13864
+Size: 13801042
+Description: The desktop backgrounds for Linux Mint 15 Olivia
+Description-md5: 
+Package: mint-backgrounds-petra
+Version: 1.7
+Installed-Size: 16112
+Size: 16030058
+Description: The desktop backgrounds for Linux Mint 16 Petra
+Description-md5: 
+Package: mint-backgrounds-qiana
+Version: 1.5
+Installed-Size: 24535
+Size: 24229754
+Description: The desktop backgrounds for Linux Mint 17 Qiana
+Description-md5: 
+Package: mint-backgrounds-rafaela
+Version: 1.2
+Installed-Size: 25994
+Size: 25898666
+Description: The desktop backgrounds for Linux Mint 17.2 Rafaela
+Description-md5: 
+Package: mint-backgrounds-rebecca
+Version: 1.5
+Installed-Size: 28026
+Size: 27492156
+Description: The desktop backgrounds for Linux Mint 17.1 Rebecca
+Description-md5: 
+Package: mint-backgrounds-retro
+Version: 1.3
+Installed-Size: 21631
+Size: 21008556
+Description: Backgrounds from early versions of Linux Mint
+Description-md5: 
+Package: mint-backgrounds-rosa
+Version: 1.2
+Installed-Size: 29029
+Size: 28567292
+Description: The desktop backgrounds for Linux Mint 17.3 Rosa
+Description-md5: 
+Package: mint-backgrounds-sarah
+Version: 1.1
+Installed-Size: 31162
+Size: 30842792
+Description: The desktop backgrounds for Linux Mint 18 Sarah
+Description-md5: 
+Package: mint-backgrounds-serena
+Version: 1.1
+Installed-Size: 39401
+Size: 39050800
+Description: The desktop backgrounds for Linux Mint 18.1 Serena
+Description-md5: 
+Package: mint-backgrounds-sonya
+Version: 1.1
+Installed-Size: 31280
+Size: 31308500
+Description: The desktop backgrounds for Linux Mint 18.2 Sonya
+Description-md5: 
+Package: mint-backgrounds-sylvia
+Version: 1.2
+Installed-Size: 41019
+Size: 41345428
+Description: The desktop backgrounds for Linux Mint 18.3 Sylvia
+Description-md5: 
+Package: mint-backgrounds-tara
+Version: 1.1
+Installed-Size: 41001
+Size: 40994012
+Description: The desktop backgrounds for Linux Mint 19 Tara
+Description-md5: 
+Package: mint-backgrounds-tessa
+Version: 1.1
+Installed-Size: 57923
+Size: 58614252
+Description: The desktop backgrounds for Linux Mint 19.1 Tessa
+Description-md5: 
+Package: mint-backgrounds-tina
+Version: 1.2
+Installed-Size: 48762
+Size: 49425856
+Description: The desktop backgrounds for Linux Mint 19.2 Tina
+Description-md5: 
+Package: mint-backgrounds-tricia
+Version: 1.1
+Installed-Size: 55897
+Size: 56677148
+Description: The desktop backgrounds for Linux Mint 19.3 Tricia
+Description-md5: 
+Package: mint-backgrounds-ulyana
+Version: 1.1
+Installed-Size: 46200
+Size: 46834596
+Description: The desktop backgrounds for Linux Mint 20 Ulyana
+Description-md5: 
+Package: mint-backgrounds-ulyssa
+Version: 1.1
+Installed-Size: 46923
+Size: 47406092
+Description: The desktop backgrounds for Linux Mint 20.1 Ulyssa
+Description-md5: 
+Package: mint-backgrounds-uma
+Version: 1.2
+Installed-Size: 52997
+Size: 53661780
+Description: The desktop backgrounds for Linux Mint 20.2 Uma
+Description-md5: 
+Package: mint-backgrounds-una
+Version: 1.1
+Installed-Size: 46750
+Size: 47339768
+Description: The desktop backgrounds for Linux Mint 20.3 Una
+Description-md5: 
+Package: mint-backgrounds-vanessa
+Version: 1.1
+Installed-Size: 46163
+Size: 46603336
+Description: The desktop backgrounds for Linux Mint 21 Vanessa
+Description-md5: 
+Package: mint-backgrounds-vera
+Version: 1.0
+Installed-Size: 43329
+Size: 43718736
+Description: The desktop backgrounds for Linux Mint 21.1 Vera
+Description-md5: 
+Package: mint-backgrounds-victoria
+Version: 1.2
+Installed-Size: 58022
+Size: 58794164
+Description: The desktop backgrounds for Linux Mint 21.2 Victoria
+Description-md5: 
+Package: mint-backgrounds-virginia
+Version: 1.1
+Installed-Size: 64564
+Size: 65041596
+Description: The desktop backgrounds for Linux Mint 21.3 Virginia
+Description-md5: 
+Package: mint-backgrounds-wallpapers
+Version: 1.0
+Installed-Size: 68227
+Size: 66617520
+Description: Desktop backgrounds - Wallpapers
+Description-md5: 
+Package: mint-backgrounds-wilma
+Version: 1.1
+Installed-Size: 60900
+Size: 61345152
+Description: The desktop backgrounds for Linux Mint 22 Wilma
+Description-md5: 
++ sudo chroot r apt-get -s install --no-install-recommends plasma-workspace-wallpapers
++ grep '^Inst'
+Inst plasma-workspace-wallpapers (4:6.6.4-0ubuntu1 Ubuntu:26.04/resolute [all])
++ sudo chroot r sh -c 'cd /tmp; apt-get download plasma-workspace-wallpapers; dpkg-deb -c *.deb'
++ grep -E 'wallpapers/[^/]*/$'
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Altai/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Autumn/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/BytheWater/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Canopee/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Cascade/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Cluster/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Coast/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/ColdRipple/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/ColorfulCups/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/DarkestHour/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Elarun/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/EveningGlow/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/FallenLeaf/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Flow/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/FlyingKonqui/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Grey/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Honeywave/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/IceCold/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Kay/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Kite/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Kokkini/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/MilkyWay/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Mountain/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Nexus/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Nuvole/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/OneStandsOut/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Opal/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Orionids/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/PastelHills/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Patak/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Path/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/SafeLanding/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/ScarletTree/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Shell/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/Volna/
+drwxr-xr-x root/root         0 2026-04-07 12:12 ./usr/share/wallpapers/summer_1am/
++ sudo chroot r apt-cache rdepends --installed mint-artwork mint-themes mint-x-icons mint-y-icons mint-cursor-themes
+mint-artwork
+Reverse Depends:
+  mint-meta-core
+mint-themes
+Reverse Depends:
+ |mint-artwork
+mint-x-icons
+Reverse Depends:
+  mint-artwork
+  mint-themes
+mint-y-icons
+Reverse Depends:
+  mint-artwork
+  mint-themes
+  mint-l-icons
+mint-cursor-themes
+Reverse Depends:
+  mint-artwork
++ set +x
