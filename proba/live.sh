@@ -23,7 +23,9 @@ grep -rlE "Desktop.*live-installer|live-installer.desktop" /usr/share/initramfs-
 df -h / /cdrom; free -m
 mark live-asztal
 
-for app in mintupdate mintinstall mintdrivers mintwelcome mintreport "webapp-manager" timeshift-launcher; do
+[ -e "$D/mint-kde-desktop.deb" ] && GYORS=1
+for app in ${GYORS:+mintwelcome} ${GYORS:-mintupdate mintinstall mintdrivers mintwelcome mintreport webapp-manager timeshift-launcher}; do
+    [ "$app" = 1 ] && continue
     command -v "$app" > /dev/null || { echo "NINCS: $app"; continue; }
     as_user setsid "$app" > "/tmp/app-$app.log" 2>&1 < /dev/null &
     sleep 14
@@ -47,7 +49,7 @@ echo "== UTÓELLENŐRZÉS"
 mkdir -p /m; mount /dev/vda2 /m && {
     ls /m/boot /m/home; cat /m/etc/default/keyboard /m/etc/default/locale; cat /m/etc/lightdm/lightdm.conf
     readlink /m/etc/systemd/system/display-manager.service
-    for p in live-installer casper mint-kde-desktop plasma-desktop sddm mintinstall mintupdate cinnamon mint-y-icons; do
+    for p in live-installer casper mint-kde-desktop plasma-desktop sddm mintinstall mintupdate cinnamon mint-y-icons mint-themes desktop-base mint-backgrounds-wallpapers plasma-workspace-wallpapers; do
         printf '%s: ' $p; chroot /m dpkg-query -W -f='${db:Status-Abbrev}\n' $p 2>/dev/null || echo nincs
     done
     chroot /m dpkg --audit
@@ -56,6 +58,8 @@ mkdir -p /m; mount /dev/vda2 /m && {
     install -m 755 "$D/telepitett.sh" /m/opt/telepitett.sh
     printf '[Desktop Entry]\nType=Application\nName=proba\nExec=/opt/telepitett.sh\n' > /m/home/proba/.config/autostart/proba.desktop
     chown 1000:1000 /m/home/proba/.config/autostart/proba.desktop
+    cp "$D/mint-kde-desktop.deb" /m/opt/ 2>/dev/null
+    echo "== GRUB"; grep -E "^(menuentry|submenu)" /m/boot/grub/grub.cfg | cut -c1-90
     umount /m
 }
 sync

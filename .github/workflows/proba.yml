@@ -10,6 +10,12 @@ permissions:
 
 jobs:
   proba:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mod: uj, iso: '52005473508'}
+          - {mod: frissites, iso: '51983374299'}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -29,8 +35,12 @@ jobs:
         with:
           name: linuxmint-kde-64bit
           path: /tmp/iso
-          run-id: ${{ vars.ISO_RUN || '51983374299' }}
+          run-id: ${{ matrix.iso }}
           github-token: ${{ github.token }}
+
+      - name: Frissítőcsomag
+        if: matrix.mod == 'frissites'
+        run: curl -fsSL -o proba/mint-kde-desktop.deb https://raw.githubusercontent.com/matem280/mint-kde-iso/frissites/mint-kde-desktop.deb
 
       - name: Próba
         run: python3 -u proba/proba.py /tmp/iso/linuxmint-kde-64bit.iso /tmp/kepek
@@ -39,16 +49,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: kepek
+          name: kepek-${{ matrix.mod }}
           path: /tmp/kepek
           retention-days: 3
 
-      - name: Képek a proba-kepek ágra
+      - name: Képek külön ágra
         if: always()
         run: |
           mkdir /tmp/ag && cd /tmp/ag
           mogrify -path . -format jpg -quality 82 -resize '1280x>' /tmp/kepek/*.png
-          git init -q -b proba-kepek
+          cp /tmp/kepek/*-serial.log . || true
+          git init -q -b proba-kepek-${{ matrix.mod }}
           git -c user.name=proba -c user.email=proba@localhost add -A
           git -c user.name=proba -c user.email=proba@localhost commit -qm "Képernyőképek"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" proba-kepek
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" proba-kepek-${{ matrix.mod }}

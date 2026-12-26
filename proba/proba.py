@@ -128,16 +128,30 @@ print(vm.read(), flush=True)
 if not ok:
     sys.exit(1)
 
-vm = VM("telepitett", [])
-time.sleep(70)
-vm.shot("telepitett-belepes")
-for k in "yebra":  # magyar kiosztásban: zebra
-    vm.key(k)
-time.sleep(1)
-vm.key("ret")
-time.sleep(12)
-vm.shot("telepitett-belepes-utan")
-ok = vm.follow("telepitett-kesz", 420)
-print(vm.read(), flush=True)
-vm.proc.kill()
-sys.exit(0 if ok else 1)
+
+
+def installed(name, end):
+    vm = VM(name, [])
+    time.sleep(70)
+    vm.shot(name + "-belepes")
+    for k in "yebra":  # magyar kiosztásban: zebra
+        vm.key(k)
+    time.sleep(1)
+    vm.key("ret")
+    time.sleep(12)
+    vm.shot(name + "-belepes-utan")
+    ok = vm.follow(end, 700)
+    if end == "frissites-kesz" and ok:
+        try:
+            vm.proc.wait(90)
+        except subprocess.TimeoutExpired:
+            print("nem állt le", flush=True)
+    print(vm.read(), flush=True)
+    vm.proc.kill()
+    vm.proc.wait()
+    return ok
+
+
+if os.path.exists(os.path.join(HERE, "mint-kde-desktop.deb")) and not installed("regi", "frissites-kesz"):
+    sys.exit(1)
+sys.exit(0 if installed("telepitett", "telepitett-kesz") else 1)
