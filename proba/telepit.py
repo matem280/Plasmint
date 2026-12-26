@@ -21,6 +21,7 @@ import partitioning
 
 s = installer.Setup()
 s.is_mint = True
+s.oem_config = False
 s.language = "hu_HU"
 s.timezone = "Europe/Budapest"
 s.keyboard_model = "pc105"

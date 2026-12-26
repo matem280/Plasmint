@@ -29,7 +29,7 @@ jobs:
         with:
           name: linuxmint-kde-64bit
           path: /tmp/iso
-          run-id: ${{ vars.ISO_RUN || '51976954231' }}
+          run-id: ${{ vars.ISO_RUN || '51983374299' }}
           github-token: ${{ github.token }}
 
       - name: Próba

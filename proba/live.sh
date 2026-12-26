@@ -41,6 +41,8 @@ python3 -u -tt -OO "$D/telepit.py" > /tmp/telepit.log 2>&1
 echo "telepítő rc=$?"
 grep -vE '^(\(Reading|Unpacking|Preparing|Selecting|Processing)' /tmp/telepit.log | tail -150
 
+echo "== az apt döntései"; grep -nE 'packages will be|packages were|upgraded, |^E:|^W:|^dpkg: error' /tmp/telepit.log
+awk '/NEW packages will be installed|will be upgraded/{f=1} /upgraded, .*to remove/{f=0} f' /tmp/telepit.log | head -40
 echo "== UTÓELLENŐRZÉS"
 mkdir -p /m; mount /dev/vda2 /m && {
     ls /m/boot /m/home; cat /m/etc/default/keyboard /m/etc/default/locale; cat /m/etc/lightdm/lightdm.conf
@@ -49,6 +51,7 @@ mkdir -p /m; mount /dev/vda2 /m && {
         printf '%s: ' $p; chroot /m dpkg-query -W -f='${db:Status-Abbrev}\n' $p 2>/dev/null || echo nincs
     done
     chroot /m dpkg --audit
+    echo "i386 csomagok: $(chroot /m dpkg-query -W -f='${Package}:${Architecture} ' | tr ' ' '\n' | grep -c ':i386')"
     install -d -o 1000 -g 1000 /m/home/proba/.config /m/home/proba/.config/autostart
     install -m 755 "$D/telepitett.sh" /m/opt/telepitett.sh
     printf '[Desktop Entry]\nType=Application\nName=proba\nExec=/opt/telepitett.sh\n' > /m/home/proba/.config/autostart/proba.desktop

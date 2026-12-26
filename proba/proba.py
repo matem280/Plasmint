@@ -120,8 +120,10 @@ if ok:
         vm.proc.wait(120)
     except subprocess.TimeoutExpired:
         vm.proc.kill()
+        vm.proc.wait()
 else:
     vm.proc.kill()
+    vm.proc.wait()
 print(vm.read(), flush=True)
 if not ok:
     sys.exit(1)
