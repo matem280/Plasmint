@@ -18,6 +18,8 @@ echo "== hibás szolgáltatások"; systemctl --failed --no-legend --plain
 as_user systemctl --user --failed --no-legend --plain
 echo "== összeomlások"; journalctl -b --no-pager | grep -iE 'segfault|dumped core|traps:' | head -20
 echo "== dpkg"; dpkg --audit; ls /home/"$U"/Desktop
+for f in /home/"$U"/Desktop/*.desktop; do echo "-- $f"; ls -l "$f"; grep -E "^(Exec|Icon|Name)=" "$f"; done
+grep -rlE "Desktop.*live-installer|live-installer.desktop" /usr/share/initramfs-tools /etc/xdg /usr/lib/linuxmint /usr/bin /etc/skel 2>/dev/null
 df -h / /cdrom; free -m
 mark live-asztal
 

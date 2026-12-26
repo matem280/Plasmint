@@ -50,6 +50,7 @@ def error(message=""):
 
 
 e = installer.InstallerEngine(s)
+partitioning.installer = e  # ezt máskor a felület állítja be
 e.set_progress_hook(progress)
 e.set_error_hook(error)
 e.start_installation()

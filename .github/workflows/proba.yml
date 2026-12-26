@@ -5,7 +5,7 @@ on:
     branches: [proba]
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -42,3 +42,13 @@ jobs:
           name: kepek
           path: /tmp/kepek
           retention-days: 3
+
+      - name: Képek a proba-kepek ágra
+        if: always()
+        run: |
+          mkdir /tmp/ag && cd /tmp/ag
+          mogrify -path . -format jpg -quality 82 -resize '1280x>' /tmp/kepek/*.png
+          git init -q -b proba-kepek
+          git -c user.name=proba -c user.email=proba@localhost add -A
+          git -c user.name=proba -c user.email=proba@localhost commit -qm "Képernyőképek"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" proba-kepek
