@@ -1,0 +1,44 @@
+name: ISO próbája virtuális gépben
+
+on:
+  push:
+    branches: [proba]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  proba:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Előkészítés
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf genisoimage imagemagick > /dev/null
+          sudo chmod 666 /dev/kvm
+          ls /usr/share/OVMF
+          df -h /
+
+      - name: Az elkészült ISO letöltése
+        uses: actions/download-artifact@v7
+        with:
+          name: linuxmint-kde-64bit
+          path: /tmp/iso
+          run-id: ${{ vars.ISO_RUN || '51976954231' }}
+          github-token: ${{ github.token }}
+
+      - name: Próba
+        run: python3 -u proba/proba.py /tmp/iso/linuxmint-kde-64bit.iso /tmp/kepek
+
+      - name: Képernyőképek
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: kepek
+          path: /tmp/kepek
+          retention-days: 3
