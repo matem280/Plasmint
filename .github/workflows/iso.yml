@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   iso:
@@ -33,3 +33,14 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
+
+      - name: Frissítőcsomag a frissites ágra
+        run: |
+          mkdir /tmp/ag && cd /tmp/ag
+          cp "$RUNNER_TEMP/iso/mint-kde-desktop.deb" .
+          sha256sum mint-kde-desktop.deb | tee sha256.txt
+          dpkg-deb -I mint-kde-desktop.deb
+          git init -q -b frissites
+          git add -A
+          git -c user.name=iso -c user.email=iso@localhost commit -qm "Frissítőcsomag"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" frissites
