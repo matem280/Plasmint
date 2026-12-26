@@ -1,0 +1,57 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Ubuntu" from HD(1,GPT,1F7D4CF6-DBA5-4CE9-A4B6-4B6A0002AC00,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+BdsDxe: starting Boot0008 "Ubuntu" from HD(1,GPT,1F7D4CF6-DBA5-4CE9-A4B6-4B6A0002AC00,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40mMARK regi-asztal
+EDITION="Cinnamon"
+GRUB_TITLE=Linux Mint 27 Cinnamon
+un  desktop-base     <nincs>      architektúra <nincs> (nincs leírás)
+ii  mint-kde-desktop 1.0          all                  KDE Plasma desktop for Linux Mint (local build)
+== FRISSÍTÉS
+[sudo: authenticate] Jelszó: 
+Csomaglisták olvasása...
+Függőségi fa építése...
+Állapotinformációk olvasása...
+Solving dependencies...
+A következő további csomagok lesznek telepítve:
+  gir1.2-dbusmenu-gtk3-0.4 plasma-workspace-wallpapers
+Az alábbi ÚJ csomagok lesznek telepítve:
+  gir1.2-dbusmenu-gtk3-0.4 plasma-workspace-wallpapers
+Az alábbi csomagok frissítve lesznek:
+  mint-kde-desktop
+1 frissített, 2 újonnan telepített, 0 eltávolítandó és 98 nem frissített.
+Letöltendő adatmennyiség: 224 MB/234 MB.
+A művelet után 228 MB lemezterület kerül felhasználásra.
+Letöltés:1 /opt/mint-kde-desktop.deb mint-kde-desktop all 1.1 [9.967 kB]
+Letöltés:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 gir1.2-dbusmenu-gtk3-0.4 amd64 18.10.20180917~bzr492+repack1-4build1 [3.574 B]
+Letöltés:3 http://archive.ubuntu.com/ubuntu resolute/universe amd64 plasma-workspace-wallpapers all 4:6.6.4-0ubuntu1 [224 MB]
+Letöltve 224 MB 7mp alatt (31,0 MB/s)
+A korábban ki nem választott gir1.2-dbusmenu-gtk3-0.4:amd64 csomag kiválasztása.
+(Adatbázis olvasása ... (Adatbázis olvasása ... 5%(Adatbázis olvasása ... 10%(Adatbázis olvasása ... 15%(Adatbázis olvasása ... 20%(Adatbázis olvasása ... 25%(Adatbázis olvasása ... 30%(Adatbázis olvasása ... 35%(Adatbázis olvasása ... 40%(Adatbázis olvasása ... 45%(Adatbázis olvasása ... 50%(Adatbázis olvasása ... 55%(Adatbázis olvasása ... 60%(Adatbázis olvasása ... 65%(Adatbázis olvasása ... 70%(Adatbázis olvasása ... 75%(Adatbázis olvasása ... 80%(Adatbázis olvasása ... 85%(Adatbázis olvasása ... 90%(Adatbázis olvasása ... 95%(Adatbázis olvasása ... 100%(Adatbázis olvasása ... 238439 fájl és könyvtár van jelenleg telepítve.)
+Kibontás előkészítése: .../gir1.2-dbusmenu-gtk3-0.4_18.10.20180917~bzr492+repack1-4build1_amd64.deb ...
+Kibontás: gir1.2-dbusmenu-gtk3-0.4:amd64 (18.10.20180917~bzr492+repack1-4build1) ...
+A korábban ki nem választott plasma-workspace-wallpapers csomag kiválasztása.
+Kibontás előkészítése: .../plasma-workspace-wallpapers_4%3a6.6.4-0ubuntu1_all.deb ...
+Kibontás: plasma-workspace-wallpapers (4:6.6.4-0ubuntu1) ...
+Kibontás előkészítése: /opt/mint-kde-desktop.deb ...
+'/etc/linuxmint/info eltérítése /etc/linuxmint/info.cinnamon-be a mint-kde-desktop által' hozzáadása
+Kibontás: mint-kde-desktop (1.1) e helyett: 1.0 ...
+Beállítás: plasma-workspace-wallpapers (4:6.6.4-0ubuntu1) ...
+Beállítás: gir1.2-dbusmenu-gtk3-0.4:amd64 (18.10.20180917~bzr492+repack1-4build1) ...
+Beállítás: mint-kde-desktop (1.1) ...
+update-alternatives: /usr/share/plymouth/themes/mint-logo/mint-logo.plymouth használata /usr/share/plymouth/themes/default.plymouth (default.plymouth) biztosításához automatikus módban
+update-initramfs: deferring update (trigger activated)
+Sourcing file `/etc/default/grub'
+Sourcing file `/etc/default/grub.d/50_linuxmint.cfg'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-7.0.0-48-generic
+Found initrd image: /boot/initrd.img-7.0.0-48-generic
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+Aktiválók feldolgozása: mintsystem (8.6.9) ...
+Aktiválók feldolgozása: hicolor-icon-theme (0.18-2build1) ...
+Aktiválók feldolgozása: libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) ...
+Aktiválók feldolgozása: initramfs-tools (0.151ubuntu1) ...
+update-initramfs: Generating /boot/initrd.img-7.0.0-48-generic
+apt rc=0
+MARK frissites-kesz
