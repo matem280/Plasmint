@@ -8,7 +8,8 @@ jobs:
   v:
     runs-on: ubuntu-24.04
     steps:
-      - run: |
+      - shell: bash {0}
+        run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q squashfs-tools xorriso >/dev/null
           cd /tmp; curl -fsSLO https://mirrors.edge.kernel.org/linuxmint/stable/27/linuxmint-27-cinnamon-64bit.iso
@@ -17,12 +18,12 @@ jobs:
           xorriso -indev *.iso -find / -maxdepth 3 2>/dev/null > o/iso-lista.txt
           sudo unsquashfs -no-progress -d r f.sq >/dev/null; cd r
           sudo grep -rIlE 'Cinnamon' etc boot usr/lib/os-release usr/lib/linuxmint usr/share/linuxmint usr/share/ubuntu-system-adjustments 2>/dev/null > ../o/cinnamon-emlitesek.txt || true
-          { for p in mint-artwork mint-info-cinnamon mint-meta-core mint-meta-cinnamon mint-themes mint-y-icons mint-x-icons mint-cursor-themes mintreport mintupdate mintwelcome mintsystem $(sudo chroot . dpkg-query -W -f='${Package}\n' 'mint-backgrounds*'); do echo "=== $p"; sudo chroot . dpkg-query -W -f='${Depends}\n${Recommends}\n${Conffiles}\n' $p; done; } > ../o/csomagok.txt
-          for p in mint-artwork mint-info-cinnamon $(sudo chroot . dpkg-query -W -f='${Package}\n' 'mint-backgrounds*'); do echo "=== $p"; sudo chroot . dpkg -L $p; done > ../o/fajlok.txt
+          { for p in mint-artwork mint-info-cinnamon mint-meta-core mint-meta-cinnamon mint-themes mint-y-icons mint-x-icons mint-cursor-themes mintreport mintupdate mintwelcome mintsystem $(sudo chroot . sh -c 'dpkg -l "mint-backgrounds*" | awk "/^ii/{print \\\$2}"'); do echo "=== $p"; sudo chroot . dpkg-query -W -f='${Depends}\n${Recommends}\n${Conffiles}\n' $p; done; } > ../o/csomagok.txt
+          for p in mint-artwork mint-info-cinnamon $(sudo chroot . sh -c 'dpkg -l "mint-backgrounds*" | awk "/^ii/{print \\\$2}"'); do echo "=== $p"; sudo chroot . dpkg -L $p; done > ../o/fajlok.txt
           sudo grep -rhoE '.*' var/lib/dpkg/info/mint-artwork.p* > ../o/artwork-szkriptek.txt || true
           mkdir -p ../o/etc ../o/ikonok; sudo cp -rL etc/linuxmint etc/lsb-release etc/issue etc/issue.net etc/os-release etc/default/grub etc/default/grub.d ../o/etc/ || true
-          sudo find usr/share/icons \( -name 'linuxmint-logo*' -o -name 'mintupdate*' -o -name 'mintreport*' -o -name 'mintinstall*' -o -name 'xapp-prefs*' \) > ../o/ikon-lista.txt
-          sudo find usr/share/icons/hicolor -name 'linuxmint-logo*' -exec cp --parents -L {} ../o/ikonok \;
+          sudo find usr/share \( -name 'linuxmint-logo*' -o -name 'mintupdate*' -o -name 'mintreport*' -o -name 'mintinstall*' -o -name 'xapp-prefs*' \) > ../o/ikon-lista.txt
+          sudo find usr/share -name 'linuxmint-logo*' -exec cp --parents -L {} ../o/ikonok \;
           sudo cp usr/share/plymouth/themes/*/*.plymouth ../o/ 2>/dev/null || true
           sudo chown -R $USER ../o; cd ../o; find . -size +2M -delete; rm -f isogrub/*.img; rm -rf isogrub/*-efi isogrub/i386-pc isogrub/fonts isogrub/themes isogrub/unicode.pf2
           git init -q -b vizsgal-eredmeny; git add -A; git -c user.name=v -c user.email=v@localhost commit -qm e
