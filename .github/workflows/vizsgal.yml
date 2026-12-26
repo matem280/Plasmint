@@ -11,20 +11,25 @@ jobs:
       - shell: bash {0}
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
-          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q squashfs-tools xorriso >/dev/null
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q squashfs-tools xorriso imagemagick >/dev/null
           cd /tmp; curl -fsSLO https://mirrors.edge.kernel.org/linuxmint/stable/27/linuxmint-27-cinnamon-64bit.iso
-          mkdir -p o iso; xorriso -osirrox on -indev *.iso -extract /casper/filesystem.squashfs f.sq -extract /boot/grub /tmp/o/isogrub -extract /.disk /tmp/o/disk 2>/dev/null || true
-          xorriso -osirrox on -indev *.iso -extract /isolinux /tmp/o/isolinux 2>/dev/null || true
-          xorriso -indev *.iso -find / -maxdepth 3 2>/dev/null > o/iso-lista.txt
-          sudo unsquashfs -no-progress -d r f.sq >/dev/null; cd r
-          sudo grep -rIlE 'Cinnamon' etc boot usr/lib/os-release usr/lib/linuxmint usr/share/linuxmint usr/share/ubuntu-system-adjustments 2>/dev/null > ../o/cinnamon-emlitesek.txt || true
-          { for p in mint-artwork mint-info-cinnamon mint-meta-core mint-meta-cinnamon mint-themes mint-y-icons mint-x-icons mint-cursor-themes mintreport mintupdate mintwelcome mintsystem $(ls var/lib/dpkg/info | grep '^mint-backgrounds.*list$' | sed 's/.list$//'); do echo "=== $p"; sudo chroot . dpkg-query -W -f='${Depends}\n${Recommends}\n${Conffiles}\n' $p; done; } > ../o/csomagok.txt
-          for p in mint-artwork mint-info-cinnamon $(ls var/lib/dpkg/info | grep '^mint-backgrounds.*list$' | sed 's/.list$//'); do echo "=== $p"; sudo chroot . dpkg -L $p; done > ../o/fajlok.txt
-          sudo grep -rhoE '.*' var/lib/dpkg/info/mint-artwork.p* > ../o/artwork-szkriptek.txt || true
-          mkdir -p ../o/etc ../o/ikonok; sudo cp -rL etc/linuxmint etc/lsb-release etc/issue etc/issue.net etc/os-release etc/default/grub etc/default/grub.d ../o/etc/ || true
-          sudo find usr/share \( -name 'linuxmint-logo*' -o -name 'mintupdate*' -o -name 'mintreport*' -o -name 'mintinstall*' -o -name 'xapp-prefs*' \) > ../o/ikon-lista.txt
-          sudo find usr/share -name 'linuxmint-logo*' -exec cp --parents -L {} ../o/ikonok \;
-          sudo cp usr/share/plymouth/themes/*/*.plymouth ../o/ 2>/dev/null || true
-          sudo chown -R $USER ../o; cd ../o; find . -size +2M -delete; rm -f isogrub/*.img; rm -rf isogrub/*-efi isogrub/i386-pc isogrub/fonts isogrub/themes isogrub/unicode.pf2
+          mkdir -p o; xorriso -osirrox on -indev *.iso -extract /casper/filesystem.squashfs f.sq 2>/dev/null
+          sudo unsquashfs -no-progress -d r f.sq >/dev/null
+          for m in proc sys dev; do sudo mount --bind /$m r/$m; done
+          sudo rm -f r/etc/resolv.conf; cat /etc/resolv.conf | sudo tee r/etc/resolv.conf >/dev/null
+          exec > o/hatter.txt 2>&1; set -x
+          ls -lR r/usr/share/backgrounds r/usr/share/wallpapers | head -150
+          cat r/etc/X11/Xsession.d/99mint r/etc/skel/.gtkrc-2.0 r/usr/share/glib-2.0/schemas/mint-artwork.gschema.override
+          cat r/usr/share/cinnamon-background-properties/linuxmint.xml
+          sudo chroot r sh -c 'dpkg -S /usr/share/backgrounds/*; dpkg -l | grep -iE "background|wallpaper|artwork"'
+          sudo chroot r apt-get update -q
+          sudo chroot r apt-cache policy mint-backgrounds-adrien mint-artwork plasma-workspace-wallpapers gir1.2-dbusmenu-gtk3-0.4
+          sudo chroot r apt-cache search --names-only 'background|wallpaper'
+          sudo chroot r apt-cache show 'mint-backgrounds-*' | grep -E '^(Package|Version|Installed-Size|Size|Depends|Description)'
+          sudo chroot r apt-get -s install --no-install-recommends plasma-workspace-wallpapers | grep ^Inst
+          sudo chroot r sh -c 'cd /tmp; apt-get download plasma-workspace-wallpapers; dpkg-deb -c *.deb' | grep -E 'wallpapers/[^/]*/$' 
+          sudo chroot r apt-cache rdepends --installed mint-artwork mint-themes mint-x-icons mint-y-icons mint-cursor-themes
+          set +x; exec >/dev/null
+          cd o; for f in $(find ../r/usr/share/backgrounds -follow -type f \( -name '*.jpg' -o -name '*.png' \)); do convert $f -resize 240x135! -set label "$(basename $f)" miff:-; done | montage - -tile 6x -geometry +6+6 kepek.jpg
           git init -q -b vizsgal-eredmeny; git add -A; git -c user.name=v -c user.email=v@localhost commit -qm e
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vizsgal-eredmeny
