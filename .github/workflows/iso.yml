@@ -1,0 +1,35 @@
+name: ISO készítése
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Hely felszabadítása
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache /usr/share/swift
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
+
+      - name: KDE-s Mint ISO összeállítása
+        run: |
+          mkdir -p "$RUNNER_TEMP/iso"
+          sudo WORKDIR="$RUNNER_TEMP/iso" bash mint-kde-iso.sh
+
+      - name: ISO feltöltése
+        uses: actions/upload-artifact@v7
+        with:
+          name: linuxmint-kde-64bit
+          path: ${{ runner.temp }}/iso/linuxmint-kde-64bit.iso
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
