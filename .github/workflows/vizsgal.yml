@@ -18,8 +18,8 @@ jobs:
           xorriso -indev *.iso -find / -maxdepth 3 2>/dev/null > o/iso-lista.txt
           sudo unsquashfs -no-progress -d r f.sq >/dev/null; cd r
           sudo grep -rIlE 'Cinnamon' etc boot usr/lib/os-release usr/lib/linuxmint usr/share/linuxmint usr/share/ubuntu-system-adjustments 2>/dev/null > ../o/cinnamon-emlitesek.txt || true
-          { for p in mint-artwork mint-info-cinnamon mint-meta-core mint-meta-cinnamon mint-themes mint-y-icons mint-x-icons mint-cursor-themes mintreport mintupdate mintwelcome mintsystem $(sudo chroot . sh -c 'dpkg -l "mint-backgrounds*" | awk "/^ii/{print \\\$2}"'); do echo "=== $p"; sudo chroot . dpkg-query -W -f='${Depends}\n${Recommends}\n${Conffiles}\n' $p; done; } > ../o/csomagok.txt
-          for p in mint-artwork mint-info-cinnamon $(sudo chroot . sh -c 'dpkg -l "mint-backgrounds*" | awk "/^ii/{print \\\$2}"'); do echo "=== $p"; sudo chroot . dpkg -L $p; done > ../o/fajlok.txt
+          { for p in mint-artwork mint-info-cinnamon mint-meta-core mint-meta-cinnamon mint-themes mint-y-icons mint-x-icons mint-cursor-themes mintreport mintupdate mintwelcome mintsystem $(ls var/lib/dpkg/info | grep '^mint-backgrounds.*list$' | sed 's/.list$//'); do echo "=== $p"; sudo chroot . dpkg-query -W -f='${Depends}\n${Recommends}\n${Conffiles}\n' $p; done; } > ../o/csomagok.txt
+          for p in mint-artwork mint-info-cinnamon $(ls var/lib/dpkg/info | grep '^mint-backgrounds.*list$' | sed 's/.list$//'); do echo "=== $p"; sudo chroot . dpkg -L $p; done > ../o/fajlok.txt
           sudo grep -rhoE '.*' var/lib/dpkg/info/mint-artwork.p* > ../o/artwork-szkriptek.txt || true
           mkdir -p ../o/etc ../o/ikonok; sudo cp -rL etc/linuxmint etc/lsb-release etc/issue etc/issue.net etc/os-release etc/default/grub etc/default/grub.d ../o/etc/ || true
           sudo find usr/share \( -name 'linuxmint-logo*' -o -name 'mintupdate*' -o -name 'mintreport*' -o -name 'mintinstall*' -o -name 'xapp-prefs*' \) > ../o/ikon-lista.txt
