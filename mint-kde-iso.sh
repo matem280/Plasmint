@@ -132,14 +132,6 @@ if grep -qw 'boot=casper' /proc/cmdline; then
     if [ -e /usr/share/xsessions/plasmax11.desktop ] && [ -f /etc/sddm.conf ]; then
         sed -i 's/^Session=.*/Session=plasmax11.desktop/' /etc/sddm.conf
     fi
-    launcher=/usr/share/applications/debian-installer-launcher.desktop
-    user=$(sed -n 's/^User=//p' /etc/sddm.conf 2>/dev/null | tail -n1)
-    home=$(getent passwd "$user" | cut -d: -f6)
-    if [ -n "$user" ] && [ -d "$home" ] && [ -f "$launcher" ] \
-        && ! grep -qs 'live-installer' "$home"/Desktop/*.desktop; then
-        install -d -o "$user" -g "$user" "$home/Desktop"
-        install -m 755 -o "$user" -g "$user" "$launcher" "$home/Desktop/install-linux-mint.desktop"
-    fi
     exit 0
 fi
 # Első belépéskor a Wayland-munkamenet legyen kiválasztva.
@@ -176,12 +168,45 @@ panels().forEach(function (panel) {
     });
 });
 EOF
+    # A Mint-programok (üdvözlő, rendszerinfó) emblémája a törlendő ikoncsomagokban van.
+    local icon name
+    mkdir -p "$dir/usr/share/icons/hicolor/scalable/places"
+    while read -r icon; do
+        name=$(basename "$icon")
+        [ -e "$dir/usr/share/icons/hicolor/scalable/places/$name" ] || cp -L "$icon" "$dir/usr/share/icons/hicolor/scalable/places/$name"
+    done < <(find /usr/share/icons -path '*/hicolor' -prune -o -name 'linuxmint-logo*.svg' -print | sort)
+    chmod -R u=rwX,go=rX "$dir/usr/share/icons"
+
     # A Kickoff Tabs widget a szkript végén, a jelölősor után van becsomagolva.
     local applet="$dir/usr/share/plasma/plasmoids/studio.hassel.kickofftabs"
     mkdir -p "$applet"
     sed '1,/^__KICKOFF_TABS__$/d' "$(readlink -f "$0")" | base64 -d | tar -xJ --no-same-owner -C "$applet"
     [ -f "$applet/metadata.json" ] || die "Hiányos a szkript: nincs benne a Kickoff widget. Töltsd le újra."
     find "$dir" -type d -exec chmod 755 {} +
+}
+
+# A Mint telepítője a másolás után egyetlen apt-paranccsal törli a "live" csomagokat. Ami közülük a
+# KDE-nek kell (pl. a partíciókezelőnek az fdisk), azt ki kell venni a listából: különben az apt
+# i386-os pótlékot telepítene, vagy a KDE egy részét is törölné.
+filter_live_packages() {
+    local file=$1 p list=() ok=() protect out bad
+    while read -r p; do if installed "$p"; then list+=("$p"); fi; done < <(tr -s ' \t' '\n\n' < "$file" | sort -u)
+    protect=$(printf '%s\n' "${keep[@]}" $KDE_REQUIRED | sort -u | comm -23 - <(printf '%s\n' "${list[@]%%:*}" | sort -u))
+    harmful() {
+        out=$(LC_ALL=C apt-get -s remove --purge "$@") || return 0
+        if grep -q '^Inst ' <<< "$out"; then return 0; fi
+        bad=$(awk '$1=="Remv"||$1=="Purg"{sub(/:.*/,"",$2); print $2}' <<< "$out" | grep -Fxf <(echo "$protect") || true)
+        [ -n "$bad" ]
+    }
+    if harmful "${list[@]}"; then
+        for p in "${list[@]}"; do
+            if harmful "$p"; then warn "a telepítő nem törli, mert szükséges: $p"; else ok+=("$p"); fi
+        done
+        list=("${ok[@]}")
+        if harmful "${list[@]}"; then die "A live csomagok listája a KDE-t is érintené, leálltam."; fi
+    fi
+    printf '%s\n' "${list[@]}" > "$file"
+    echo "A telepítő ${#list[@]} live csomagot fog törölni."
 }
 
 convert_system() {
@@ -293,6 +318,7 @@ EOF
     [ -z "$(dpkg --audit)" ] || die "Félig telepített csomagok maradtak (dpkg --audit)."
     apt-get check -q >/dev/null || die "Sérült függőségek maradtak."
     [ -e /usr/share/wayland-sessions/plasma.desktop ] || die "Nincs Plasma-munkamenet."
+    if [ -f /root/manifest-remove ]; then filter_live_packages /root/manifest-remove; fi
     echo "Megmaradt Mint-eszközök: $(printf '%s ' "${keep[@]}")"
     apt-get clean
 }
@@ -389,9 +415,16 @@ build_iso() {
     printf '#!/bin/sh\nexit 101\n' > "$ROOT/usr/sbin/policy-rc.d"
     chmod 755 "$ROOT/usr/sbin/policy-rc.d"
     cp "$self" "$ROOT/root/mint-kde.sh"
+    local remove_list="$work/iso/casper/filesystem.manifest-remove"
+    if [ -f "$remove_list" ]; then cp "$remove_list" "$ROOT/root/manifest-remove"; fi
 
     chroot "$ROOT" /usr/bin/env -i HOME=/root TERM="${TERM:-dumb}" PATH=/usr/sbin:/usr/bin:/sbin:/bin \
         http_proxy="${http_proxy:-}" https_proxy="${https_proxy:-}" bash /root/mint-kde.sh --inside-chroot
+
+    if [ -f "$ROOT/root/manifest-remove" ]; then
+        cat "$ROOT/root/manifest-remove" > "$remove_list"
+        rm -f "$ROOT/root/manifest-remove"
+    fi
 
     # --- takarítás a rendszerképben
     rm -f "$ROOT/root/mint-kde.sh" "$ROOT/usr/sbin/policy-rc.d" "$ROOT/etc/resolv.conf"
@@ -407,13 +440,6 @@ build_iso() {
     say "Csomaglisták frissítése az ISO-n"
     local casper="$work/iso/casper"
     chroot "$ROOT" dpkg-query -W --showformat='${Package} ${Version}\n' > "$casper/filesystem.manifest"
-    if [ -f "$casper/filesystem.manifest-remove" ]; then
-        # A telepítő egyetlen apt-paranccsal törli ezeket. Egy már nem létező név miatt az egész
-        # parancs meghiúsulna, és a live csomagok a gépen maradnának.
-        cut -d' ' -f1 "$casper/filesystem.manifest" | sort -u > "$work/have"
-        tr -s ' \t' '\n\n' < "$casper/filesystem.manifest-remove" | sed 's/:.*//' | sort -u | comm -12 - "$work/have" > "$work/remove"
-        cp "$work/remove" "$casper/filesystem.manifest-remove"
-    fi
     if [ -f "$casper/filesystem.size" ]; then du -sx --block-size=1 "$ROOT" | cut -f1 > "$casper/filesystem.size"; fi
 
     say "Tömörítés ($comp) - ez a leghosszabb lépés"
