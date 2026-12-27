@@ -1,0 +1,257 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+error: can't find command `grub_platform'.
+[1m[37m[40m[0m[30m[40m[2J[01;01H[1m[37m[40m[02;40HGNU GRUB  version 2.14
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H│[05;99H│[06;02H│[06;99H│[07;02H│[07;99H│[08;02H│[08;99H│[09;02H│[09;99H│[10;02H│[10;99H│[11;02H│[11;99H│[12;02H│[12;99H│[13;02H│[13;99H│[14;02H│[14;99H│[15;02H│[15;99H│[16;02H│[16;99H│[17;02H│[17;99H│[18;02H│[18;99H│[19;02H│[19;99H│[20;02H│[20;99H│[21;02H│[21;99H│[22;02H│[22;99H│[23;02H│[23;99H│[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line.                                                                         [05;:0H [0m[30m[47m[05;03H*Start Linux Mint 27 KDE Plasma (unofficial) 64-bit                                             [1m[37m[40m[05;98H[06;03H Start Linux Mint 27 KDE Plasma (unofficial) 64-bit (compatibility mode)                        [06;98H[07;03H OEM install (for manufacturers)                                                                [07;98H[08;03H Boot from next volume                                                                          [08;98H[09;03H UEFI Firmware Settings                                                                         [09;98H[10;03H Memory test                                                                                    [10;98H[11;03H                                                                                                [11;98H[12;03H                                                                                                [12;98H[13;03H                                                                                                [13;98H[14;03H                                                                                                [14;98H[15;03H                                                                                                [15;98H[16;03H                                                                                                [16;98H[17;03H                                                                                                [17;98H[18;03H                                                                                                [18;98H[19;03H                                                                                                [19;98H[20;03H                                                                                                [20;98H[21;03H                                                                                                [21;98H[22;03H                                                                                                [22;98H[23;03H                                                                                                [23;98H[23;:0H [05;98H[29;01H   The highlighted entry will be executed automatically in 10s.                                    [05;98H[29;01H   The highlighted entry will be executed automatically in 9s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 8s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 7s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 6s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 5s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 4s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 3s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 2s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 1s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 0s.                                     [05;98H[0m[30m[40m[2J[01;01H[1m[37m[40m== LIVE user=mint plasmashell=1948 secureboot=SecureBoot enabled
+User=mint
+Session=plasmax11.desktop
+XDG_CURRENT_DESKTOP=KDE
+XDG_SESSION_TYPE=x11
+== hibás szolgáltatások
+[K== összeomlások
+== dpkg
+live-installer.desktop
+-- /home/mint/Desktop/live-installer.desktop
+-rwxr-xr-x 1 mint mint 217 Dec 27 10:01 /home/mint/Desktop/live-installer.desktop
+Name=Install Linux Mint
+Exec=sudo /usr/bin/live-installer
+Icon=live-installer
+/usr/bin/add-installer-launcher
+Filesystem      Size  Used Avail Use% Mounted on
+/cow            3.9G   49M  3.9G   2% /
+/dev/sr0        3.4G  3.4G     0 100% /cdrom
+               total        used        free      shared  buff/cache   available
+Mem:            7898        1097        1716          76        5403        6800
+Swap:              0           0           0
+MARK live-asztal
+MARK live-mintupdate
+-- mintupdate kimenete
+MARK live-mintinstall
+-- mintinstall kimenete
+MARK live-mintdrivers
+-- mintdrivers kimenete
+MARK live-mintwelcome
+-- mintwelcome kimenete
+MARK live-mintreport
+-- mintreport kimenete
+/usr/lib/linuxmint/mintreport/app.py:326: DeprecationWarning: Gtk.ImageMenuItem.set_image is deprecated
+  item.set_image(image)
+No coredumps found.
+MARK live-webapp-manager
+-- webapp-manager kimenete
+MARK live-timeshift-launcher
+-- timeshift-launcher kimenete
+Error creating textual authentication agent: Error opening current controlling terminal for the process (`/dev/tty'): No such device or address
+MARK live-telepito
+== TELEPÍTÉS
+telepítő rc=0
+ --> Setting the keyboard
+chroot /target/ /bin/sh -c "rm /etc/default/console-setup"
+chroot /target/ /bin/sh -c "mv /etc/default/console-setup.new /etc/default/console-setup"
+chroot /target/ /bin/sh -c "rm /etc/default/keyboard"
+chroot /target/ /bin/sh -c "mv /etc/default/keyboard.new /etc/default/keyboard"
+chroot /target/ /bin/sh -c "setupcon --save-only"
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+WARNING: Unknown key type PC_SUPER_LEVEL2
+ --> Copying network connections
+ --> Copying Bluetooth pairings
+ --> Configuring Grub
+## Installing bootloader
+ --> Installing signed boot loader
+chroot /target/ /bin/sh -c "dpkg -i /debs/*"
+Setting up grub-efi-amd64-unsigned (2.14-2ubuntu1) ...
+Setting up grub-efi-amd64-bin (2.14-2ubuntu1) ...
+Setting up grub-efi-amd64-signed (1.215+2.14-2ubuntu1) ...
+Setting up shim-signed (1.59+15.8-0ubuntu2) ...
+update-alternatives: error: no alternatives for shimx64.efi.signed
+update-alternatives: using /usr/lib/shim/shimx64.nx.efi.signed.latest to provide /usr/lib/shim/shimx64.efi.signed (shimx64.efi.signed) in auto mode
+update-alternatives: using /usr/lib/shim/shimx64.efi.signed.latest to provide /usr/lib/shim/shimx64.efi.signed (shimx64.efi.signed) in auto mode
+Generating a new Secure Boot signing key:
+Can't load /var/lib/shim-signed/mok/.rnd into RNG
+40B73177EA7D0000:error:12000079:random number generator:RAND_load_file:Cannot open file:../crypto/rand/randfile.c:106:Filename=/var/lib/shim-signed/mok/.rnd
+.........+........+............+.........+.......+..+.+......+........+.............+.....+...+....+..+...+++++++++++++++++++++++++++++++++++++++*..+...+.......+........+...+.+......+........+++++++++++++++++++++++++++++++++++++++*........+.+..+...+.+...+..+.............+..+.............+..+......+.......+.....+...+..........+...+.....+......+..........+......+..+.+.....+....+...+........+........................+.......+...+..+.........+....+........+...+....+.................+.+.........+...+........+...+.+.....+.........+.........................+............+..+.......+...+..+...+.+...........+.+.........+...+..+......+...+....+........+.........+...+...+...............+...+....+........+...+....+..+.+..+.............+...............++++++
+....+....+..+.+...+..............+...+....+...+...+++++++++++++++++++++++++++++++++++++++*........+.+..+...+....+.....+...+..........+...+..+++++++++++++++++++++++++++++++++++++++*.....+.....+.+.....+....+...+........+...+.+.....+..................++++++
+-----
+No DKMS modules installed.
+chroot /target/ /bin/sh -c "grub-install --force --target=x86_64-efi /dev/vda"
+Installing for x86_64-efi platform.
+Installation finished. No error reported.
+chroot /target/ /bin/sh -c "apt-get remove --purge --yes --force-yes memtest86+"
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package 'memtest86+' is not installed, so not removed
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 98 not upgraded.
+W: --force-yes is deprecated, use one of the options starting with --allow instead.
+chroot /target/ /bin/sh -c "update-grub"
+Sourcing file `/etc/default/grub'
+Sourcing file `/etc/default/grub.d/50_linuxmint.cfg'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-7.0.0-48-generic
+Found initrd image: /boot/initrd.img-7.0.0-48-generic
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+## Configuring bootloader
+ --> Running grub-mkconfig
+chroot /target/ /bin/sh -c "grub-mkconfig -o /boot/grub/grub.cfg"
+Sourcing file `/etc/default/grub'
+Sourcing file `/etc/default/grub.d/50_linuxmint.cfg'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-7.0.0-48-generic
+Found initrd image: /boot/initrd.img-7.0.0-48-generic
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+## Checking bootloader
+ --> Checking Grub configuration
+chroot /target/ /bin/sh -c "/usr/share/ubuntu-system-adjustments/systemd/adjust-grub-title"
+ --> Found Grub entry: menuentry 'Linux Mint 27 KDE Plasma (unofficial)' --class linuxmint --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-53488012-b360-4386-b5d8-64d3b2c7e1ec' { 
+ --> Found Grub entry: submenu 'Advanced options for Linux Mint 27 KDE Plasma (unofficial)' $menuentry_id_option 'gnulinux-advanced-53488012-b360-4386-b5d8-64d3b2c7e1ec' { 
+ --> Found Grub entry: 	menuentry 'Linux Mint 27 KDE Plasma (unofficial), with Linux 7.0.0-48-generic' --class linuxmint --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-7.0.0-48-generic-advanced-53488012-b360-4386-b5d8-64d3b2c7e1ec' { 
+ --> Found Grub entry: 	menuentry 'Linux Mint 27 KDE Plasma (unofficial), with Linux 7.0.0-48-generic (recovery mode)' --class linuxmint --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-7.0.0-48-generic-recovery-53488012-b360-4386-b5d8-64d3b2c7e1ec' { 
+ --> Configuring Initramfs
+chroot /target/ /bin/sh -c "/usr/sbin/update-initramfs -t -u -k all"
+update-initramfs: Generating /boot/initrd.img-7.0.0-48-generic
+chroot /target/ /bin/sh -c "/usr/share/ubuntu-system-adjustments/systemd/adjust-grub-title"
+chroot /target/ /bin/sh -c "/usr/bin/sha1sum /boot/initrd.img-7.0.0-48-generic > /var/lib/initramfs-tools/7.0.0-48-generic"
+/bin/sh: 1: cannot create /var/lib/initramfs-tools/7.0.0-48-generic: Directory nonexistent
+## Cleaning APT
+ --> Cleaning APT
+chroot /target/ /bin/sh -c "sed -i 's/^deb cdrom/#deb cdrom/' /etc/apt/sources.list"
+chroot /target/ /bin/sh -c "apt-get -y --force-yes autoremove"
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 98 not upgraded.
+W: --force-yes is deprecated, use one of the options starting with --allow instead.
+ --> Boot environment (after installation)
+     Booted in UEFI mode: True (/sys/firmware/efi exists, /proc/efi missing)
+     efivars mounted: True
+     Kernel: 7.0.0-48-generic
+     Kernel command line: BOOT_IMAGE=/casper/vmlinuz boot=casper uuid=6e72f523-dc09-4880-8910-93ffa64401c5 username=mint hostname=mint iso-scan/filename= quiet splash --
+     Virtualization: kvm
+NAME    SIZE TYPE FSTYPE   PTTYPE PARTTYPENAME     MOUNTPOINTS
+loop0   2.9G loop squashfs                         /source
+                                                   /rofs
+sr0     3.3G rom  iso9660  dos                     /cdrom
+vda      40G disk          gpt                     
+├─vda1  513M part vfat     gpt    EFI System       /target/boot/efi
+└─vda2 39.5G part ext4     gpt    Linux filesystem /target
+vdb     368K disk iso9660                          /mnt
+BootCurrent: 0001
+Timeout: 0 seconds
+BootOrder: 0008,0000,0001,0002,0003,0004,0005,0006,0007
+Boot0000* UiApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+      dp: 04 07 14 00 c9 bd b8 7c eb f8 34 4f aa ea 3e e4 af 65 16 a1 / 04 06 14 00 21 aa 2c 46 14 76 03 45 83 6e 8a b6 f4 66 23 31 / 7f ff 04 00
+Boot0001* UEFI QEMU DVD-ROM QM00005 	PciRoot(0x0)/Pci(0x1f,0x2)/Sata(2,65535,0){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 02 1f / 03 12 0a 00 02 00 ff ff 00 00 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0002* UEFI Misc Device	PciRoot(0x0)/Pci(0x3,0x0){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 00 03 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0003* UEFI Misc Device 2	PciRoot(0x0)/Pci(0x4,0x0){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 00 04 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0004* UEFI PXEv4 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv4(0.0.0.0,0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 00 02 / 03 0b 25 00 52 54 00 12 34 56 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 / 03 0c 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0005* UEFI PXEv6 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv6([::],0,Static,[::],[::],64){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 00 02 / 03 0b 25 00 52 54 00 12 34 56 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 / 03 0d 3c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0006* UEFI HTTPv4 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv4(0.0.0.0,0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)/Uri(){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 00 02 / 03 0b 25 00 52 54 00 12 34 56 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 / 03 0c 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 / 03 18 04 00 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0007* UEFI HTTPv6 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv6([::],0,Static,[::],[::],64)/Uri(){auto_created_boot_option}
+      dp: 02 01 0c 00 d0 41 03 0a 00 00 00 00 / 01 01 06 00 00 02 / 03 0b 25 00 52 54 00 12 34 56 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 / 03 0d 3c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 / 03 18 04 00 / 7f ff 04 00
+    data: 4e ac 08 81 11 9f 59 4d 85 0e e2 1a 52 2c 59 b2
+Boot0008* Ubuntu	HD(1,GPT,159c2614-7ff2-4387-86b5-5d038134d3b9,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+      dp: 04 01 2a 00 01 00 00 00 00 08 00 00 00 00 00 00 00 08 10 00 00 00 00 00 14 26 9c 15 f2 7f 87 43 86 b5 5d 03 81 34 d3 b9 02 02 / 04 04 34 00 5c 00 45 00 46 00 49 00 5c 00 75 00 62 00 75 00 6e 00 74 00 75 00 5c 00 73 00 68 00 69 00 6d 00 78 00 36 00 34 00 2e 00 65 00 66 00 69 00 00 00 / 7f ff 04 00
+ --> Writing the installation choices
+ --> Saving the initial package status
+ --> Copying the installation logs
+ --> Unmounting partitions
+umount: /target/media/cdrom: no mount point specified.
+umount: /target/boot: not mounted.
+Unmounting the target root: 'umount -AR /target'
+EXECUTING: 'umount /source'
+## Installation finished
+ --> All done
+== az apt döntései
+63:The following packages will be REMOVED:
+97:0 upgraded, 0 newly installed, 120 to remove and 97 not upgraded.
+271:W: --force-yes is deprecated, use one of the options starting with --allow instead.
+371:The following additional packages will be installed:
+375:The following NEW packages will be installed:
+379:0 upgraded, 9 newly installed, 0 to remove and 98 not upgraded.
+500:0 upgraded, 0 newly installed, 0 to remove and 98 not upgraded.
+501:W: --force-yes is deprecated, use one of the options starting with --allow instead.
+545:0 upgraded, 0 newly installed, 0 to remove and 98 not upgraded.
+546:W: --force-yes is deprecated, use one of the options starting with --allow instead.
+The following NEW packages will be installed:
+  hunspell-hu hyphen-hu language-pack-gnome-hu language-pack-gnome-hu-base
+  language-pack-hu language-pack-hu-base libreoffice-help-hu
+  libreoffice-l10n-hu mythes-hu
+== UTÓELLENŐRZÉS
+/m/boot:
+System.map-7.0.0-48-generic  initrd.img-7.0.0-48-generic
+config-7.0.0-48-generic	     initrd.img.old
+efi			     vmlinuz
+grub			     vmlinuz-7.0.0-48-generic
+initrd.img		     vmlinuz.old
+
+/m/home:
+proba
+# KEYBOARD CONFIGURATION FILE
+
+# Consult the keyboard(5) manual page.
+
+XKBMODEL="pc105"
+XKBLAYOUT="hu"
+XKBVARIANT=""
+XKBOPTIONS=grp:win_space_toggle
+BACKSPACE="guess"
+LANG=hu_HU.UTF-8
+[Seat:*]
+#autologin-user=
+greeter-hide-users=false
+/usr/lib/systemd/system/sddm.service
+live-installer: nincs
+casper: un 
+mint-kde-desktop: nincs
+plasma-desktop: ii 
+sddm: ii 
+mintinstall: ii 
+mintupdate: ii 
+cinnamon: un 
+mint-y-icons: nincs
+mint-themes: nincs
+desktop-base: un 
+mint-backgrounds-wallpapers: ii 
+plasma-workspace-wallpapers: ii 
+i386 csomagok: 0
+== GRUB
+menuentry 'Linux Mint 27 KDE Plasma (unofficial)' --class linuxmint --class gnu-linux --cl
+submenu 'Advanced options for Linux Mint 27 KDE Plasma (unofficial)' $menuentry_id_option 
+MARK live-kesz
