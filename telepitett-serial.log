@@ -1,0 +1,100 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Ubuntu" from HD(1,GPT,F82153CD-9B6E-4DBA-BC66-BEE39C9477AD,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+BdsDxe: starting Boot0008 "Ubuntu" from HD(1,GPT,F82153CD-9B6E-4DBA-BC66-BEE39C9477AD,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40m== TELEPÍTETT RENDSZER
+QT_ACCESSIBILITY=1
+XDG_CONFIG_DIRS=/home/proba/.config/kdedefaults:/etc/xdg
+GTK_RC_FILES=/etc/gtk/gtkrc:/home/proba/.gtkrc:/home/proba/.config/gtkrc
+GTK_MODULES=gail:atk-bridge
+QT_WAYLAND_RECONNECT=1
+XDG_DATA_DIRS=/home/proba/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+gtk-application-prefer-dark-theme=false
+gtk-cursor-theme-name=breeze_cursors
+gtk-cursor-theme-size=24
+gtk-icon-theme-name=breeze
+gtk-sound-theme-name=ocean
+gtk-theme-name=Breeze
+gtk-theme-name="Breeze"
+gtk-cursor-theme-size=24
+gtk-cursor-theme-name="breeze_cursors"
+gtk-sound-theme-name="ocean"
+gtk-icon-theme-name="breeze"
+'Breeze'
+'breeze'
+bennmaradt: gnome-keyring gnome-keyring-pkcs11 mint-backgrounds-wallpapers mint-common mint-info-cinnamon mint-mirrors mint-translations mint-upgrade-info xapp-appimage-thumbnailer xapp-epub-thumbnailer xapp-jxl-thumbnailer xapp-mp3-thumbnailer xapp-ora-thumbnailer xapp-raw-thumbnailer xapp-symbolic-icons xapp-thumbnailers-common xapps-common 
+asztali automatikus indítás: at-spi-dbus-bus.desktop baloo_file.desktop geoclue-demo-agent.desktop gmenudbusmenuproxy.desktop gnome-keyring-pkcs11.desktop gnome-keyring-secrets.desktop im-launch.desktop kaccess.desktop kglobalacceld.desktop mintreport.desktop mintupdate.desktop mintwelcome.desktop nm-applet.desktop nvidia-prime.desktop orca-autostart.desktop org.gnome.SettingsDaemon.DiskUtilityNotify.desktop org.kde.kdeconnect.daemon.desktop org.kde.plasma-fallback-session-restore.desktop org.kde.plasmashell.desktop pam_kwallet_init.desktop polkit-kde-authentication-agent-1.desktop powerdevil.desktop print-applet.desktop sticky.desktop touchegg.desktop user-dirs-update-gtk.desktop warpinator-autostart.desktop xapp-sn-watcher.desktop xdg-user-dirs.desktop xembedsniproxy.desktop 
+munkamenet=wayland asztal=KDE nyelv=hu_HU.UTF-8
+kiosztás: 0 / System Locale: LANG=hu_HU.UTF-8     VC Keymap: (unset)    X11 Layout: hu     X11 Model: pc105   X11 Options: grp:win_space_toggle 
+== hibás szolgáltatások
+== összeomlások
+== panelhibák
+== frissítéskezelő
+● app-mintupdate@autostart.service - Update Manager
+     Loaded: loaded (/etc/xdg/autostart/mintupdate.desktop; generated)
+    Drop-In: /usr/lib/systemd/user/app-mintupdate@autostart.service.d
+             └─plasmint.conf
+     Active: active (running) since Sun 2026-12-27 11:00:20 CET; 25s ago
+ Invocation: b976942f853e4567850e80d1f44b2f20
+       Docs: man:systemd-xdg-autostart-generator(8)
+    Process: 1528 ExecStart=/usr/bin/mintupdate-launcher (code=exited, status=0/SUCCESS)
+   Main PID: 1528 (code=exited, status=0/SUCCESS)
+      Tasks: 14 (limit: 7837)
+     Memory: 49.8M (peak: 50.3M)
+        CPU: 1.114s
+Fájlrendszer   Méret Fogl. Szab. Fo.% Csatol. pont
+/dev/vda2        39G   11G   27G  29% /
+MARK telepitett-asztal
+== NÉV
+EDITION="KDE Plasma (unofficial)"
+GRUB_TITLE=Linux Mint 27 KDE Plasma (unofficial)
+PRETTY_NAME="Linux Mint 27 KDE Plasma (unofficial)"
+LOGO=linuxmint-logo-ring
+VARIANT="KDE Plasma (unofficial)"
+Linux Mint 27 KDE Plasma (unofficial)
+menuentry 'Linux Mint 27 KDE Plasma (unofficial)' --class linuxmint --class gnu-linux --cl
+submenu 'Advanced options for Linux Mint 27 KDE Plasma (unofficial)' $menuentry_id_option 
+== csomagok
+un  desktop-base     <nincs>      architektúra <nincs> (nincs leírás)
+ii  plasmint-desktop 1.0.0        all                  KDE Plasma desktop for Linux Mint (local build)
+/usr/share/themes:|Adwaita|Adwaita-dark|Breeze|Breeze-Dark|Default|Emacs|HighContrast|Raleigh||/usr/share/wallpapers:|3D Render Wallpapers|Abstract Wallpapers|Altai|Autumn|Baltic Wallpapers|Black Wallpapers|Blue Wallpapers|Building Wallpapers|BytheWater|CPU Wallpapers|Canopee|Cascade|City Wallpapers|Cluster|Coast|ColdRipple|ColorfulCups|Computer Art Wallpapers|Confetti Wallpapers|Cubes Wallpapers|Curtain Wallpapers|Curved Wallpapers|Curves Wallpapers|Dark Wallpapers|DarkestHour|Dawn Wallpapers|Deeper Wallpapers|Digital Stream Wallpapers|Elarun|EveningGlow|FallenLeaf|Flow|FlyingKonqui|Gold Wallpapers|Grey|Heart Wallpapers|Hearts Wallpapers|Hiding Wallpapers|Honeywave|Hope Wallpapers|IceCold|Kay|Kite|Kokkini|Light Wallpapers|MilkyWay|Mountain|Mountains Wallpapers|Next|Nexus|Nuvole|OneStandsOut|Opal|Order Wallpapers|Orionids|PastelHills|Patak|Path|Pearl Wallpapers|Pink Wallpapers|Pipes Wallpapers|Psychedelic Wallpapers|Purple Glitter Wallpapers|Rose Wallpapers|SafeLanding|ScarletTree|Shell|Silver Wallpapers|Snow Wallpapers|Sparkling Wallpapers|Sphere Wallpapers|Square Wallpapers|Stripes Wallpapers|Sweets Wallpapers|Uzumaki Wallpapers|Volna|Wall Wallpapers|Wave Wallpapers|Waves Wallpapers|White Wallpapers|Winter Wallpapers|Xmas Bokeh Wallpapers|mint-bookwood_linuxmint|mint-bookwood_ring|mint-edesigner_linuxmint|mint-ktee_linuxmint|mint-linuxmint|mint-sele_linuxmint|mint-sele_linuxmint_center|mint-sele_ring|mint-sele_ring_center|mint-sele_ring_center_green|mint-sele_ring_green|summer_1am|
+indítókép: /usr/share/plymouth/themes/mint-logo/mint-logo.plymouth
+== TÁLCA
+(<['org.kde.StatusNotifierItem-1537-1/StatusNotifierItem', 'org.kde.StatusNotifierItem-1636-1/StatusNotifierItem']>,)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MARK telepitett-sotet
+org.kde.StatusNotifierItem-1537-1 (<'help-about-symbolic'>,)
+()
+org.kde.StatusNotifierItem-1636-1 (<'update-low-symbolic'>,)
+()
+MARK telepitett-talca-ablakok
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+MARK MENU
+MARK telepitett-mintwelcome
+-- mintwelcome
+MARK telepitett-kcm_about-distro
+-- systemsettings kcm_about-distro
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+kf.auth: Action "org.kde.kinfocenter.dmidecode.systeminformation" has no parentWindow, assuming QQuickWidgetOffscreenWindow(0x6131bde265f0, name="QQuickWidgetOffscreenWindow")
+kf.windowsystem.wayland: QQuickWidgetOffscreenWindow(0x6131bde265f0, name="QQuickWidgetOffscreenWindow") is not an XDG toplevel, cannot export
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+MARK telepitett-kcm_wallpaper
+-- systemsettings kcm_wallpaper
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+org.kde.libkbolt: Failed to connect to Bolt manager DBus interface: 
+qrc:/kcm/kcm_wallpaper/main.qml:142:13: QML Connections: Detected function "onConfigurationChanged" in Connections element. This is probably intended to be a signal handler but no signal of the target matches the name.
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+MARK telepitett-mintinstall
+-- mintinstall
+MARK telepitett-dolphin
+-- dolphin
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+org.kde.dolphin: Could not load default global viewproperties
+org.kde.dolphin: Could not load default global viewproperties
+org.kde.dolphin: Unknown class  ""  in session saved data!
+MARK telepitett-firefox
+-- firefox
+MARK telepitett-kesz

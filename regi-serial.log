@@ -1,0 +1,102 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Ubuntu" from HD(1,GPT,F82153CD-9B6E-4DBA-BC66-BEE39C9477AD,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+BdsDxe: starting Boot0008 "Ubuntu" from HD(1,GPT,F82153CD-9B6E-4DBA-BC66-BEE39C9477AD,0x800,0x100800)/\EFI\ubuntu\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40mMARK regi-asztal
+asztal=X-Cinnamon munkamenet=x11 terminál=/usr/bin/velocitty
+== NEMLEGES VÁLASZ
+onboard-common pix pix-data pix-dbg qt5-gtk-platformtheme rhythmbox rhythmbox-data 
+rhythmbox-plugins rhythmbox-plugin-tray-icon seahorse simple-scan slick-greeter superlight unfold 
+velocitty xdg-desktop-portal-xapp xed xed-common xed-dbg xepub xreader xreader-common xreader-dbg 
+xviewer xviewer-dbg xviewer-plugins 
+
+KDE Plasma and the KDE programs take their place. Your own files stay.
+Take a Timeshift snapshot first: that is the way back if you change your mind.
+Continue? Type yes: [1;31m[ERROR][0m Nothing was changed.
+== ÁTALAKÍTÁS
+2026. dec. 27., vasárnap, 10:56:41 CET
+MARK atalakitas-kozben
+pkill: killing pid 2762 failed: A művelet nem engedélyezett
+active
+2026. dec. 27., vasárnap, 10:58:40 CET
+-r--r-----   1 root root   863 Jan 14  2026 README
+-r--r-----   1 root root   185 Dec 14 14:06 mintdrivers
+-r--r-----   1 root root   206 Dec 14 14:09 mintupdate
+0 upgraded, 522 newly installed, 0 to remove and 102 not upgraded.
+/usr/bin/deb-systemd-helper: error: systemctl preset failed on sddm.service: No such file or directory
+0 upgraded, 2 newly installed, 0 to remove and 102 not upgraded.
+0 upgraded, 0 newly installed, 85 to remove and 98 not upgraded.
+dpkg: warning: while removing cinnamon-session, directory '/usr/share/cinnamon-session' not empty so not removed
+dpkg: warning: while removing clockenstein-calendar, directory '/usr/share/clockenstein/calendar/widgets' not empty so not removed
+dpkg: warning: while removing clockenstein-calendar, directory '/usr/share/clockenstein/calendar/views' not empty so not removed
+dpkg: warning: while removing clockenstein-clocks, directory '/usr/share/clockenstein/clocks' not empty so not removed
+dpkg: warning: while removing xviewer-plugins, directory '/usr/lib/xviewer/plugins/pythonconsole' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/webremote' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/replaygain' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/rb' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/python-console' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/magnatune' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/lyrics' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/listenbrainz' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/im-status' not empty so not removed
+dpkg: warning: while removing rhythmbox-plugins, directory '/usr/lib/x86_64-linux-gnu/rhythmbox/plugins/artsearch' not empty so not removed
+dpkg: warning: while removing xed, directory '/usr/lib/x86_64-linux-gnu/xed/plugins/textsize' not empty so not removed
+dpkg: warning: while removing xed, directory '/usr/lib/x86_64-linux-gnu/xed/plugins/open-uri-context-menu' not empty so not removed
+dpkg: warning: while removing xed, directory '/usr/lib/x86_64-linux-gnu/xed/plugins/joinlines' not empty so not removed
+dpkg: warning: while removing xed, directory '/usr/lib/x86_64-linux-gnu/xed/plugins/bracket-complete' not empty so not removed
+dpkg: warning: while removing onboard, directory '/usr/lib/python3/dist-packages/Onboard/pypredict' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/services/meta' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/plugins/services' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/plugins/manager' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/main/indicators' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/main/applet' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/gui/manager' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/gui/applet' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/config' not empty so not removed
+dpkg: warning: while removing blueman, directory '/usr/lib/python3/dist-packages/blueman/bluez/obex' not empty so not removed
+dpkg: warning: while removing clockenstein-daemon, directory '/usr/share/clockenstein/daemon' not empty so not removed
+dpkg: warning: while removing clockenstein-daemon, directory '/usr/share/clockenstein/calendar/backends' not empty so not removed
+dpkg: warning: while removing clockenstein-daemon, directory '/usr/lib/python3/dist-packages/clockenstein' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/desklets/launcher@cinnamon.org' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-slideshow' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-settings/modules' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-settings/bin' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-screenshot/backends' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-screensaver-command' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-menu-editor/cme' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-looking-glass' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-keyboard-display' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/cinnamon-desktop-editor' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/applets/settings-example@cinnamon.org' not empty so not removed
+dpkg: warning: while removing cinnamon-common, directory '/usr/share/cinnamon/applets/grouped-window-list@cinnamon.org' not empty so not removed
+dpkg: warning: while removing clockenstein-notification-agent, directory '/usr/share/clockenstein/agent' not empty so not removed
+dpkg: warning: while removing lightdm, directory '/var/lib/lightdm-data' not empty so not removed
+dpkg: warning: while removing lightdm, directory '/var/cache/lightdm' not empty so not removed
+0 upgraded, 0 newly installed, 0 to remove and 98 not upgraded.
+Kept: mintupdate mintinstall mintsources mintdrivers mintreport mintbackup mintstick mintlocale mintwelcome mintsystem mintsysadm mint-common mint-mirrors mint-info-cinnamon mint-translations mint-upgrade-info captain aptkit app-install-data timeshift webapp-manager warpinator hypnotix bulky sticky 
+-- a napló vége
+dpkg: warning: while removing lightdm, directory '/var/cache/lightdm' not empty so not removed
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 98 not upgraded.
+Leaving 'diversion of /etc/linuxmint/info to /etc/linuxmint/info.cinnamon by plasmint-desktop'
+update-alternatives: using /usr/share/plymouth/themes/mint-logo/mint-logo.plymouth to provide /usr/share/plymouth/themes/default.plymouth (default.plymouth) in auto mode
+update-initramfs: deferring update (trigger activated)
+Sourcing file `/etc/default/grub'
+Sourcing file `/etc/default/grub.d/50_linuxmint.cfg'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-7.0.0-48-generic
+Found initrd image: /boot/initrd.img-7.0.0-48-generic
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+Processing triggers for initramfs-tools (0.151ubuntu1) ...
+update-initramfs: Generating /boot/initrd.img-7.0.0-48-generic
+
+[1;32m==>[0m Checking
+Kept: mintupdate mintinstall mintsources mintdrivers mintreport mintbackup mintstick mintlocale mintwelcome mintsystem mintsysadm mint-common mint-mirrors mint-info-cinnamon mint-translations mint-upgrade-info captain aptkit app-install-data timeshift webapp-manager warpinator hypnotix bulky sticky fingwit firefox thunderbird libreoffice-core flatpak ubuntu-system-adjustments linuxmint-keyring net
+
+[1;32m==>[0m Done. Restart the computer, and KDE Plasma will greet you.
+MARK atalakitas-utan
+MARK atalakitas-kesz
