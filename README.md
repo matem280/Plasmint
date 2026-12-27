@@ -87,6 +87,7 @@ The ISO is for your own use. It contains Linux Mint's name and logo, so please d
 It also:
 
 - gives Update Manager and System Reports native Plasma tray icons that follow the panel's color
+- brings back Breeze's flat LibreOffice app icons, which newer Breeze releases no longer include
 - makes Mint's backgrounds available in Plasma's wallpaper picker
 - uses [Kickoff Tabs](https://github.com/matem280/Kickoff-Tabs-for-KDE), the classic tabbed menu, in the default panel (set `KICKOFF_TABS=0` at the top of the script to keep Plasma's own menu)
 
@@ -99,6 +100,6 @@ The package lists at the top of the script are easy to edit before you run it.
 
 ## License
 
-[GPL-2.0-or-later](LICENSE). Linux Mint, KDE and Plasma are trademarks of their respective owners, and are only used here to describe what the script works with.
+[GPL-2.0-or-later](LICENSE). Linux Mint, KDE and Plasma are trademarks of their respective owners, and are only used here to describe what the script works with. The embedded LibreOffice app icons come from KDE's [Breeze icons](https://invent.kde.org/frameworks/breeze-icons) 5.115 and are licensed under LGPL-3.0-or-later.
 
 Built by HASSEL Design Studio with the help of AI (Claude).
