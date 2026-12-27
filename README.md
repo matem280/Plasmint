@@ -29,7 +29,7 @@ You need Linux Mint 27 Cinnamon (64-bit), about 6 GB of free space and an intern
 ## Convert an installed Mint
 
 ```sh
-wget https://raw.githubusercontent.com/matem280/mint-kde-iso/main/plasmint.sh
+wget https://raw.githubusercontent.com/matem280/Plasmint/main/plasmint.sh
 sudo bash plasmint.sh
 ```
 
@@ -55,7 +55,7 @@ You only need a free GitHub account.
 You need a 64-bit (x86-64) computer, about 25 GB of free space and an internet connection. This has been tested on Ubuntu 24.04.
 
 ```sh
-wget https://raw.githubusercontent.com/matem280/mint-kde-iso/main/plasmint.sh
+wget https://raw.githubusercontent.com/matem280/Plasmint/main/plasmint.sh
 sudo bash plasmint.sh --iso
 ```
 
