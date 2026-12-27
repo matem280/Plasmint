@@ -604,10 +604,25 @@ filter_live_packages() {
     echo "A telepítő ${#list[@]} live csomagot fog törölni."
 }
 
+# A megadott csomaglistából azok, amelyek a PURGE listára illenek.
+purge_candidates() {
+    local glob p
+    set -f
+    for glob in $PURGE; do
+        # Telepített rendszeren a programok (böngésző, levelező) ebben tarthatják a mentett jelszavakat.
+        if [ "${MODE:-iso}" = installed ] && [ "$glob" = gnome-keyring ]; then continue; fi
+        while read -r p; do
+            # shellcheck disable=SC2053
+            if [[ $p == $glob ]]; then echo "$p"; fi
+        done <<< "$1"
+    done | sort -u
+    set +f
+}
+
 convert_system() {
     export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
     local APT=(apt-get -y -q -o Dpkg::Options::=--force-confold)
-    local p glob tmp
+    local p tmp
     [ -e /etc/linuxmint/info ] || die "Ez nem Linux Mint rendszer (nincs /etc/linuxmint/info)."
 
     say "Csomaglisták frissítése"
@@ -641,14 +656,7 @@ convert_system() {
     for p in $KEEP; do if installed "$p"; then keep+=("$p"); fi; done
     keep+=(mint-kde-desktop)
     all=$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^[ih]i/{print $2}' | sort -u)
-    set -f
-    for glob in $PURGE; do
-        while read -r p; do
-            # shellcheck disable=SC2053
-            if [[ $p == $glob ]]; then purge+=("$p"); fi
-        done <<< "$all"
-    done
-    set +f
+    mapfile -t purge < <(purge_candidates "$all")
     [ ${#purge[@]} -gt 0 ] || { warn "Nincs mit eltávolítani."; return 0; }
     purge_set=$(printf '%s\n' "${purge[@]}" | sort -u)
 
@@ -901,16 +909,51 @@ build_iso() {
     sha256sum "$out"
 }
 
+# ================================================================== 3. rész: telepített rendszer
+
+convert_installed() {
+    local self free all answer unit=mint-kde-convert log=/var/log/mint-kde.log client
+    MODE=installed
+    self=$(readlink -f "$0")
+    grep -qx 'RELEASE=27' /etc/linuxmint/info 2>/dev/null || die "Ez csak Linux Mint 27-en próbált, itt nem indulok el."
+    [ ! -d /run/live ] && ! grep -q 'boot=casper' /proc/cmdline || die "Ez egy pendrive-ról futó rendszer, nem telepített."
+    if systemctl is-active -q "$unit"; then die "Az átalakítás már fut. Napló: $log"; fi
+    free=$(df -BM --output=avail / | tail -1 | tr -dc 0-9)
+    [ "$free" -ge 6000 ] || die "Legalább 6 GB szabad hely kell (most $free MB van)."
+
+    all=$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^[ih]i/{print $2}' | sort -u)
+    say "Ezek a csomagok el lesznek távolítva"
+    purge_candidates "$all" | tr '\n' ' ' | fold -s -w 100
+    printf '\n\nA helyükre a KDE Plasma és a KDE programjai kerülnek. A saját fájljaid megmaradnak.\n'
+    printf 'Előtte készíts pillanatképet a Timeshifttel: az a visszaút, ha valami nem tetszik.\n'
+    if [ "$1" != --yes ]; then
+        printf 'Mehet? Írd be, hogy igen: '
+        read -r answer || answer=""
+        [ "$answer" = igen ] || die "Nem történt semmi."
+    fi
+
+    # Külön szolgáltatásként fut, így akkor is végigmegy, ha közben a Cinnamon vagy a terminál bezárul.
+    : > "$log"
+    systemd-run --quiet --wait --collect --unit="$unit" --service-type=exec \
+        -p StandardOutput="append:$log" -p StandardError="append:$log" -E HOME=/root -E TERM=dumb \
+        -E http_proxy="${http_proxy:-}" -E https_proxy="${https_proxy:-}" \
+        systemd-inhibit --what=sleep:idle:shutdown --who=mint-kde --why="KDE Plasma telepítése" \
+        bash "$self" --installed-service &
+    client=$!
+    tail -n +1 -f --pid="$client" "$log" || true
+    wait "$client" || die "Az átalakítás hibával leállt. Napló: $log"
+}
+
 # ================================================================== indítás
 
 [ "$(id -u)" -eq 0 ] || die "Rendszergazdaként indítsd: sudo bash $0 $*"
 case "${1:-}" in
     --inside-chroot) MODE=iso convert_system ;;
-    --installed)
-        # Csomagcsere közben ne álljon le a futó munkamenet és a hálózat.
-        trap '' HUP
+    --installed) convert_installed "${2:-}" ;;
+    --installed-service)
         [ ! -e /usr/sbin/policy-rc.d ] || die "Már van /usr/sbin/policy-rc.d a gépen, nem írom felül."
         trap 'rm -f /usr/sbin/policy-rc.d' EXIT
+        # Csomagcsere közben ne álljon le a futó munkamenet és a hálózat.
         printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
         chmod 755 /usr/sbin/policy-rc.d
         MODE=installed convert_system
