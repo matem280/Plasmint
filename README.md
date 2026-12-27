@@ -4,13 +4,21 @@ KDE Plasma for Linux Mint 27, with the Mint tools you already know.
 
 ![Linux Mint 27 with KDE Plasma](screenshots/desktop.jpg)
 
-Plasmint is not a new distribution. It is a script that replaces Cinnamon with KDE Plasma on an official Linux Mint 27 installation, without reinstalling. Mint's base system, package repositories and updates stay the same.
+> [!IMPORTANT]
+> **This is not an official Linux Mint edition.** Plasmint is a personal experiment. It has no connection of any kind to the Linux Mint team or to KDE: they did not make it, review it, approve it or endorse it, and they do not support it. Please report problems [here](../../issues), never to Linux Mint.
 
-> **Unofficial.** This project is not affiliated with or endorsed by Linux Mint or KDE. Please report problems here, not to the Linux Mint team. They have said that they are considering new editions; if an official KDE edition arrives, use that one.
+Plasmint is not a new distribution either. It is a script that takes the official Linux Mint 27 and replaces Cinnamon with KDE Plasma. Mint's base system, package repositories and updates stay the same.
+
+You can use it in two ways:
+
+- [Convert a Linux Mint that is already installed](#convert-an-installed-mint)
+- [Build an installer ISO](#build-an-installer-iso) for a fresh installation
+
+The Linux Mint team has said that it is considering new editions. If an official KDE edition arrives, use that one.
 
 ## Before you start
 
-This changes a large part of your system. It has been tested on fresh installations in virtual machines, not on many real computers yet.
+This is an experiment that changes a large part of your system, and it comes with no warranty. It has been tested on fresh installations in virtual machines, not on many real computers yet.
 
 1. **Take a Timeshift snapshot.** That is the way back: there is no uninstall option.
 2. Back up your important files.
@@ -29,15 +37,44 @@ The script lists the packages it will remove and only starts after you type `yes
 
 ## Build an installer ISO
 
+There is no ready-made ISO to download here. You build your own from the official Linux Mint ISO, either on GitHub or on your own computer.
+
+### Option A: on GitHub, from any computer
+
+You only need a free GitHub account.
+
+1. Click **Fork** at the top of this page, then **Create fork**.
+2. In your fork, open the **Actions** tab. If GitHub asks, click **I understand my workflows, go ahead and enable them**.
+3. Choose **Build ISO** on the left, then **Run workflow**, and confirm with the green **Run workflow** button.
+4. Wait until the run gets a green check mark. This takes about 20 minutes.
+5. Open the finished run and download **plasmint-27-64bit** under **Artifacts** (about 3.4 GB). It is only kept for one day.
+6. Unzip the download. Inside is `plasmint-27-64bit.iso`.
+
+### Option B: on a Linux computer
+
+You need a 64-bit (x86-64) computer, about 25 GB of free space and an internet connection. This has been tested on Ubuntu 24.04.
+
 ```sh
+wget https://raw.githubusercontent.com/matem280/mint-kde-iso/main/plasmint.sh
 sudo bash plasmint.sh --iso
 ```
 
-This downloads the official Linux Mint 27 ISO, verifies its checksum and builds a KDE version of it. It needs about 25 GB of free space.
+The script installs the tools it needs (`squashfs-tools`, `xorriso`, `curl`), downloads the official ISO, verifies its checksum, and creates `plasmint-27-64bit.iso` in the current folder. Your own system is not converted.
 
-No Linux machine at hand? Fork this repository, open **Actions → Build ISO → Run workflow**, and download the ISO from the finished run within a day.
+If you have already downloaded `linuxmint-27-cinnamon-64bit.iso`, use that file instead:
 
-The ISO is meant for your own use: it contains Linux Mint's name and logo, so please do not redistribute it.
+```sh
+sudo bash plasmint.sh --iso linuxmint-27-cinnamon-64bit.iso
+```
+
+### Install from the ISO
+
+1. Write the ISO to a USB stick of at least 8 GB, for example with [balenaEtcher](https://etcher.balena.io). **This erases the stick.**
+2. Restart the computer and boot from the stick. The key for the boot menu is often F12, F10 or Esc.
+3. Try the live system first: Wi-Fi, sound, touchpad and sleep.
+4. Double-click **Install Linux Mint** on the desktop. **The automatic installation erases the whole disk**, including any other system on it, so back up your files first.
+
+The ISO is for your own use. It contains Linux Mint's name and logo, so please do not share or redistribute it.
 
 ## What changes
 
@@ -62,6 +99,6 @@ The package lists at the top of the script are easy to edit before you run it.
 
 ## License
 
-[GPL-2.0-or-later](LICENSE). Linux Mint is a trademark of its owner; KDE and Plasma are trademarks of KDE e.V.
+[GPL-2.0-or-later](LICENSE). Linux Mint, KDE and Plasma are trademarks of their respective owners, and are only used here to describe what the script works with.
 
 Built by HASSEL Design Studio with the help of AI (Claude).

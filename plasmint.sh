@@ -10,7 +10,7 @@
 # Goes:   Cinnamon, Nemo, LightDM, Mint's GTK themes and icon packs, and the GNOME/XApp
 #         programs that have a KDE counterpart.
 #
-# Unofficial. Not affiliated with or endorsed by Linux Mint or KDE.
+# A personal experiment, not an official Linux Mint edition. No connection to Linux Mint or KDE.
 #
 # Converting needs about 6 GB of free space, building an ISO about 25 GB (x86-64 only).
 # Working directory for the ISO:  WORKDIR=/big/disk sudo -E bash plasmint.sh --iso
