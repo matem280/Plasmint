@@ -1,41 +1,42 @@
 #!/usr/bin/env bash
 #
-# mint-kde-iso.sh - KDE Plasma-s Linux Mint telepítő készítése a hivatalos Mint ISO-ból
+# Plasmint - KDE Plasma for Linux Mint 27
 #
-#   sudo bash mint-kde-iso.sh                      letölti a Mint 27-et, és elkészíti a KDE-s ISO-t
-#   sudo bash mint-kde-iso.sh mint.iso [ki.iso]    egy már letöltött ISO-ból dolgozik
-#   sudo bash mint-kde-iso.sh --installed          a már telepített, éppen futó Mintet alakítja át
+#   sudo bash plasmint.sh                              converts this installed Linux Mint
+#   sudo bash plasmint.sh --iso [mint.iso [out.iso]]   builds an installer ISO from the official one
 #
-# Marad:   Szoftverkezelő, Frissítéskezelő, Szoftverforrások, Illesztőprogram-kezelő,
-#          Timeshift és a többi Mint-eszköz, valamint a Mint saját csomagtárolói.
-# Kikerül: Cinnamon, Nemo, LightDM, a Mint GTK-témái és ikoncsomagjai, a naptár, és azok
-#          a GNOME/XApp programok, amelyeknek van KDE-s megfelelőjük.
+# Stays:  Software Manager, Update Manager, Software Sources, Driver Manager, Timeshift and
+#         the other Mint tools, and Mint's own package repositories.
+# Goes:   Cinnamon, Nemo, LightDM, Mint's GTK themes and icon packs, and the GNOME/XApp
+#         programs that have a KDE counterpart.
 #
-# Kell hozzá: x86-64-es Linux vagy WSL2, internet, kb. 25 GB szabad hely.
-# A munkakönyvtár helye:  WORKDIR=/nagy/lemez sudo -E bash mint-kde-iso.sh
+# Unofficial. Not affiliated with or endorsed by Linux Mint or KDE.
+#
+# Converting needs about 6 GB of free space, building an ISO about 25 GB (x86-64 only).
+# Working directory for the ISO:  WORKDIR=/big/disk sudo -E bash plasmint.sh --iso
 
 set -Eeuo pipefail
 
 MIRROR="${MIRROR:-https://mirrors.edge.kernel.org/linuxmint/stable/27}"
 ISO_NAME="linuxmint-27-cinnamon-64bit.iso"
 
-# 1: a panelen a klasszikus, füles Kickoff Tabs menü legyen az alapértelmezett.
-# 0: a Plasma saját menüje marad; a klasszikus akkor is ott lesz a menü "Alternatívák" listájában.
+# 1: use the classic tabbed Kickoff Tabs menu in the default panel.
+# 0: keep Plasma's own menu; the classic one is still listed under "Show Alternatives".
 KICKOFF_TABS=1
 
-# Ez a név jelenik meg a "Linux Mint 27" után a rendszerbetöltőben, az üdvözlőben és a rendszerinfóban.
-EDITION="KDE Plasma Edition"
+# Shown after "Linux Mint 27" in the boot menu, the welcome screen and the system information.
+EDITION="KDE Plasma (unofficial)"
 
-# ------------------------------------------------------------------ szerkeszthető listák
+# ------------------------------------------------------------------ editable lists
 
-# E nélkül nincs működő asztal: ha valamelyik hiányzik a tárolóból, a szkript leáll.
+# There is no working desktop without these: the script stops if any is missing from the repositories.
 KDE_REQUIRED="plasma-desktop plasma-workspace plasma-session-wayland kwin-wayland xwayland plasma-session-x11 kwin-x11
   sddm sddm-theme-breeze systemsettings plasma-nm plasma-pa powerdevil kscreen
   polkit-kde-agent-1 xdg-desktop-portal-kde xdg-desktop-portal-gtk
   kde-config-gtk-style breeze-gtk-theme breeze-cursor-theme dolphin konsole
   dbus-user-session fonts-noto-core fonts-hack gir1.2-dbusmenu-gtk3-0.4"
 
-# Ezek közül csak az kerül be, ami elérhető.
+# Installed only if available.
 KDE_OPTIONAL="kde-config-sddm kde-config-screenlocker kinfocenter bluedevil plasma-systemmonitor
   plasma-thunderbolt plasma-disks print-manager plasma-browser-integration kwalletmanager
   libpam-kwallet5 kio-extras kdeconnect ksshaskpass plasma-keyboard iio-sensor-proxy
@@ -45,7 +46,7 @@ KDE_OPTIONAL="kde-config-sddm kde-config-screenlocker kinfocenter bluedevil plas
   kcalc kcharselect partitionmanager filelight skanpage haruna elisa
   mint-backgrounds-wallpapers plasma-workspace-wallpapers"
 
-# Amit eltávolítunk (csak azt, ami tényleg fel van telepítve).
+# To be removed, if installed.
 PURGE="cinnamon cinnamon-* gir1.2-cinnamondesktop-* muffin muffin-* nemo nemo-* folder-color-switcher
   lightdm lightdm-* slick-greeter mint-meta-cinnamon mint-meta-mate mint-meta-xfce
   mint-themes mint-themes-* mint-x-icons mint-y-icons mint-l-icons mint-l-theme mint-cursor-themes
@@ -59,7 +60,7 @@ PURGE="cinnamon cinnamon-* gir1.2-cinnamondesktop-* muffin muffin-* nemo nemo-* 
   gnome-online-accounts-gtk gnome-keyring policykit-1-gnome mate-polkit mate-polkit-* xdg-desktop-portal-xapp
   libreoffice-gtk3 libreoffice-gnome"
 
-# Ezekhez semmi esetre sem nyúlunk: ha egy eltávolítás magával rántaná valamelyiket, az elmarad.
+# Never touched: a removal that would take one of these with it is skipped.
 KEEP="mintupdate mintinstall mintsources mintdrivers mintreport mintbackup mintstick mintlocale
   mintwelcome mintsystem mintsysadm mint-common mint-mirrors mint-info mint-info-cinnamon mint-translations
   mint-upgrade-info mint-meta-codecs captain aptkit app-install-data timeshift webapp-manager warpinator
@@ -67,22 +68,22 @@ KEEP="mintupdate mintinstall mintsources mintdrivers mintreport mintbackup mints
   linuxmint-keyring live-installer casper network-manager cups bluez pipewire wireplumber plymouth
   grub-pc grub2-common gparted gnome-disk-utility gufw transmission-gtk"
 
-# ------------------------------------------------------------------ segédek
+# ------------------------------------------------------------------ helpers
 
 say()  { printf '\n\033[1;32m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[!]\033[0m %s\n' "$*" >&2; }
-die()  { printf '\033[1;31m[HIBA]\033[0m %s\n' "$*" >&2; exit 1; }
+die()  { printf '\033[1;31m[ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
 
-# ================================================================== 1. rész: átalakítás
-# Ez fut a kicsomagolt rendszerben (chroot), illetve --installed esetén a gépen.
+# ================================================================== part 1: conversion
+# Runs on the installed system, or in a chroot when building an ISO.
 
 installed() { dpkg-query -W -f='${db:Status-Abbrev}\n' "$1" 2>/dev/null | grep -q '^[ih]i'; }
 available() { [ -n "$(apt-cache madison "$1" 2>/dev/null)" ]; }
 would_remove() { LC_ALL=C apt-get -s "$@" | awk '$1=="Remv"||$1=="Purg"{sub(/:.*/,"",$2); print $2}' | sort -u; }
 in_keep() { grep -Fxf <(printf '%s\n' "${keep[@]}") || true; }
 
-# A Mint hátterei a Plasma háttérválasztójában. A Plasma 6 csak a metadata.json-nal ellátott
-# mappákat ismeri fel, a Mint csomagjaiban viszont a régi, metadata.desktop fájl van.
+# Mint's backgrounds in Plasma's wallpaper picker. Plasma 6 only recognizes folders with a
+# metadata.json, while Mint's packages ship the old metadata.desktop.
 add_wallpapers() {
     python3 - "$1" <<'EOF'
 import configparser, glob, json, os, shutil, sys
@@ -98,7 +99,7 @@ def metadata(folder, ident, name, author, license):
     with open(os.path.join(folder, "metadata.json"), "w") as f:
         json.dump({"KPlugin": {"Authors": [{"Name": author}], "Id": ident, "License": license, "Name": name}}, f, indent=4)
 
-# 1. mint-backgrounds-wallpapers: a képek a helyükön vannak, csak a leíró hiányzik.
+# 1. mint-backgrounds-wallpapers: the images are in place, only the description is missing.
 for path in sorted(glob.glob("/usr/share/wallpapers/*/metadata.desktop")):
     folder = os.path.dirname(path)
     if os.path.exists(os.path.join(folder, "metadata.json")) or not os.path.isdir(folder + "/contents/images"):
@@ -113,7 +114,7 @@ for path in sorted(glob.glob("/usr/share/wallpapers/*/metadata.desktop")):
              entry.get("X-KDE-PluginInfo-Author", "Linux Mint"), entry.get("X-KDE-PluginInfo-License", ""))
     count += 1
 
-# 2. mint-artwork: az emblémás hátterek. A csomag a témákkal együtt törlődik, ezért másolat kell.
+# 2. mint-artwork: backgrounds with the logo. The package goes away with the themes, so copy them.
 artists = {}
 for xml in glob.glob("/usr/share/cinnamon-background-properties/linuxmint.xml"):
     for w in ET.parse(xml).getroot():
@@ -131,23 +132,23 @@ for path in sorted(glob.glob("/usr/share/backgrounds/linuxmint/*")):
     artist = artists.get(name + ext, "Linux Mint")
     metadata(folder, "mint-" + name, "Mint %s (%s)" % (title, artist), artist, "")
     count += 1
-print("Hátterek a Plasma választójában: %d" % count)
+print("Backgrounds in Plasma's picker: %d" % count)
 EOF
 }
 
 build_metapackage() {
-    # Egyetlen kis csomag fogja össze a KDE-t és a beállításokat. Emiatt az apt később sem
-    # tekinti fölöslegesnek a Plasmát (a Mint telepítője a végén autoremove-ot futtat).
+    # One small package ties KDE and the settings together, so that apt never considers Plasma
+    # unneeded (Mint's installer runs autoremove at the end).
     local dir=$1 depends=$2
-    mkdir -p "$dir/DEBIAN" "$dir/usr/lib/mint-kde" "$dir/usr/lib/sddm/sddm.conf.d" \
+    mkdir -p "$dir/DEBIAN" "$dir/usr/lib/plasmint" "$dir/usr/lib/sddm/sddm.conf.d" \
         "$dir/usr/share/glib-2.0/schemas" "$dir/usr/lib/systemd/system/sddm.service.d" \
         "$dir/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates"
 
     cat > "$dir/DEBIAN/control" <<EOF
-Package: mint-kde-desktop
-Version: 1.1
+Package: plasmint-desktop
+Version: 1.0.0
 Architecture: all
-Maintainer: local <root@localhost>
+Maintainer: Plasmint <root@localhost>
 Section: metapackages
 Priority: optional
 Depends: $depends
@@ -156,39 +157,39 @@ Description: KDE Plasma desktop for Linux Mint (local build)
  Pulls in KDE Plasma and the glue that makes the Mint tools work in it.
 EOF
 
-    printf '[Theme]\nCurrent=breeze\nCursorTheme=breeze_cursors\n' > "$dir/usr/lib/sddm/sddm.conf.d/10-mint-kde.conf"
+    printf '[Theme]\nCurrent=breeze\nCursorTheme=breeze_cursors\n' > "$dir/usr/lib/sddm/sddm.conf.d/10-plasmint.conf"
 
-    cat > "$dir/usr/share/glib-2.0/schemas/zz_mint-kde.gschema.override" <<'EOF'
+    cat > "$dir/usr/share/glib-2.0/schemas/zz_plasmint.gschema.override" <<'EOF'
 [org.gnome.desktop.interface]
 gtk-theme='Breeze'
 icon-theme='breeze'
 cursor-theme='breeze_cursors'
 EOF
 
-    # A Frissítéskezelő és a Rendszerjelentések X11-es (XWayland) programként fut: így tud a tálcáról
-    # előtérbe jönni, és ha a lenti modul nem töltődne be, az eredeti ikonja is csak így látszik.
+    # Update Manager and System Reports run as X11 (XWayland) programs: only then can they come to the
+    # front from the tray, and show their original icon if the module below cannot be loaded.
     local app
     for app in mintupdate mintreport; do
         mkdir -p "$dir/usr/lib/systemd/user/app-$app@autostart.service.d"
         printf '[Service]\nEnvironment=GDK_BACKEND=x11\n' \
-            > "$dir/usr/lib/systemd/user/app-$app@autostart.service.d/mint-kde.conf"
+            > "$dir/usr/lib/systemd/user/app-$app@autostart.service.d/plasmint.conf"
     done
 
-    # A két program tálcaikonját a Plasma rajzolja ki, a panelhez illő színnel és menüvel.
+    # Plasma draws the tray icons of these two, with colors and menus that match the panel.
     mkdir -p "$dir/usr/lib/python3/dist-packages"
-    cat > "$dir/usr/lib/python3/dist-packages/mint-kde-tray.pth" <<'EOF'
-import sys; any(a.endswith(("/mintUpdate.py", "/mintreport/tray.py", "/mintreport/app.py")) for a in getattr(sys, "orig_argv", [])[:3]) and __import__("mint_kde_tray")
+    cat > "$dir/usr/lib/python3/dist-packages/plasmint-tray.pth" <<'EOF'
+import sys; any(a.endswith(("/mintUpdate.py", "/mintreport/tray.py", "/mintreport/app.py")) for a in getattr(sys, "orig_argv", [])[:3]) and __import__("plasmint_tray")
 EOF
-    cat > "$dir/usr/lib/python3/dist-packages/mint_kde_tray.py" <<'EOF'
-"""Plasma-stílusú tálcaikon a Mint Frissítéskezelőjének és Rendszerjelentéseinek.
+    cat > "$dir/usr/lib/python3/dist-packages/plasmint_tray.py" <<'EOF'
+"""Native Plasma tray icons for Mint's Update Manager and System Reports.
 
-Ezek a programok az XApp tálcaikonját használják. Plasma alatt ez csak egy X11-es, kész képként
-átadott ikon lenne, amely nem követi a panel színét. Ez a modul ugyanazt a felületet adja nekik, de az
-ikont a szabványos StatusNotifierItem protokollon, név szerint adja át, így a Plasma rajzolja ki a
-saját (Breeze) ikonját, a panelhez illő színnel, saját menüvel.
+These programs use XApp's tray icon, which on Plasma would only be an X11 icon handed over as a
+finished picture that ignores the panel's color. This module gives them the same interface, but
+passes the icon by name over the standard StatusNotifierItem protocol, so Plasma draws its own
+(Breeze) icon in the right color, with a native menu.
 
-A mint-kde-tray.pth tölti be, csak a két program folyamataiban. Ha bármi hiányzik, a program az
-eredeti ikonjával működik tovább. A Mint fájljait nem módosítja.
+It is loaded by plasmint-tray.pth, only in the processes of these two programs. If anything is
+missing, they keep working with their original icon. Mint's own files are not modified.
 """
 import os
 import sys
@@ -242,14 +243,14 @@ def _install():
     clock = []
 
     def event_time():
-        # Friss X11-időbélyeg nélkül a KWin nem hozná előtérbe a megnyitott ablakot.
+        # Without a fresh X11 timestamp KWin would not bring the opened window to the front.
         try:
             gi.require_version("GdkX11", "3.0")
             from gi.repository import GdkX11
             if not isinstance(Gdk.Display.get_default(), GdkX11.X11Display):
                 return 0
             if not clock:
-                # A lekérdezés csak olyan ablakkal tér vissza, amely figyeli a tulajdonságait.
+                # The query only returns for a window that listens to its property changes.
                 window = Gtk.Window(type=Gtk.WindowType.POPUP)
                 window.add_events(Gdk.EventMask.PROPERTY_CHANGE_MASK)
                 window.realize()
@@ -279,9 +280,9 @@ def _install():
             self._bus = self._owner = None
             self._watcher = False
             self._registered = False
-            # Az objektum útvonala kötött, ezért ikononként külön kapcsolat kell. A menüt viszont a
-            # Dbusmenu csak a közös kapcsolaton tudja közzétenni: az első ikon ezt kapja. (Egyedül a
-            # Rendszerjelentéseknek van második ikonja, annak nincs menüje.)
+            # The object path is fixed, so each icon needs its own connection. Dbusmenu, however,
+            # can only publish on the shared one, which goes to the first icon. (Only System Reports
+            # has a second icon, and that one has no menu.)
             if self._number == 1:
                 self._bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
             else:
@@ -295,7 +296,7 @@ def _install():
                 self._bus, "org.kde.StatusNotifierWatcher", Gio.BusNameWatcherFlags.NONE,
                 lambda *_: self._set_watcher(True), lambda *_: self._set_watcher(False))
 
-        # --- a XApp.StatusIcon felülete
+        # --- the interface of XApp.StatusIcon
 
         @staticmethod
         def any_monitors():
@@ -362,8 +363,8 @@ def _install():
             self._update()
 
         def _update(self):
-            # Rejtett ikonnál a kapcsolat neve szűnik meg: a "Passive" állapot csak a lenyitható
-            # részbe tenné az ikont, az eredeti viselkedés viszont az, hogy nem látszik.
+            # A hidden icon gives up its bus name: the "Passive" status would only move it to the
+            # expandable part of the tray, while originally it is not shown at all.
             show = self._visible and bool(self._icon)
             if show and self._watcher and not self._registered:
                 self._registered = True
@@ -377,7 +378,7 @@ def _install():
                 self._release()
 
         def _on_registered(self, bus, result):
-            # A figyelő neve egy pillanattal előbb jelenik meg, mint maga a szolgáltatás.
+            # The watcher's name appears a moment before the service itself.
             try:
                 bus.call_finish(result)
             except GLib.Error:
@@ -437,20 +438,20 @@ if "KDE" in os.environ.get("XDG_CURRENT_DESKTOP", "").split(":"):
     try:
         _install()
     except Exception as error:
-        print("mint-kde: marad az eredeti tálcaikon: %s" % error, file=sys.stderr)
+        print("plasmint: keeping the original tray icon: %s" % error, file=sys.stderr)
 EOF
 
-    # A kiadás neve. A Mint saját igazítóprogramja (mintsystem) futtatja minden indításkor és a
-    # rendszernév fájljainak frissülésekor, ezért csomagfrissítés után is megmarad.
+    # The edition's name. Mint's own adjustment tool (mintsystem) runs this at every boot and when
+    # the files with the system's name are updated, so it survives package updates.
     mkdir -p "$dir/usr/share/linuxmint/adjustments"
-    cat > "$dir/usr/share/linuxmint/adjustments/90-mint-kde-edition.execute" <<EOF
+    cat > "$dir/usr/share/linuxmint/adjustments/90-plasmint-edition.execute" <<EOF
 #!/bin/sh
 edition="$EDITION"
 EOF
-    cat >> "$dir/usr/share/linuxmint/adjustments/90-mint-kde-edition.execute" <<'EOF'
+    cat >> "$dir/usr/share/linuxmint/adjustments/90-plasmint-edition.execute" <<'EOF'
 src=/etc/linuxmint/info.cinnamon
 [ -s "$src" ] || exit 0
-# Csak akkor ír, ha tényleg változik valami.
+# Writes only if something really changes.
 update() { if ! cmp -s "$1" "$2"; then cat "$1" > "$2"; chmod 644 "$2"; fi; }
 tmp=$(mktemp) || exit 0
 trap 'rm -f "$tmp"' EXIT
@@ -468,17 +469,17 @@ for f in /etc/issue /etc/issue.net; do
     sed "/$edition/!s/^\(Linux Mint [0-9.]*\)/\1 $edition/" "$f" > "$tmp"
     update "$tmp" "$f"
 done
-# A Rendszerinformációk (KInfoCenter) névjegye
+# KInfoCenter's About page
 printf '[General]\nLogoPath=/usr/share/icons/hicolor/scalable/places/linuxmint-logo-ring.svg\nWebsite=https://www.linuxmint.com\nVariant=%s\n' "$edition" > "$tmp"
 update "$tmp" /etc/xdg/kcm-about-distrorc
 exit 0
 EOF
-    chmod 755 "$dir/usr/share/linuxmint/adjustments/90-mint-kde-edition.execute"
+    chmod 755 "$dir/usr/share/linuxmint/adjustments/90-plasmint-edition.execute"
     cat > "$dir/DEBIAN/preinst" <<'EOF'
 #!/bin/sh
 set -e
 if [ "$1" = install ] || [ "$1" = upgrade ]; then
-    dpkg-divert --package mint-kde-desktop --add --rename --divert /etc/linuxmint/info.cinnamon /etc/linuxmint/info
+    dpkg-divert --package plasmint-desktop --add --rename --divert /etc/linuxmint/info.cinnamon /etc/linuxmint/info
 fi
 EOF
     cat > "$dir/DEBIAN/postinst" <<'EOF'
@@ -486,15 +487,15 @@ EOF
 set -e
 if [ "$1" = configure ]; then
     touch /etc/linuxmint/info /etc/xdg/kcm-about-distrorc
-    /usr/share/linuxmint/adjustments/90-mint-kde-edition.execute
-    # A mint-artwork törlése az indítóképet is kiveszi a választékból, pedig a fájljai megmaradnak.
+    /usr/share/linuxmint/adjustments/90-plasmint-edition.execute
+    # Removing mint-artwork also unregisters the boot splash, although its files stay.
     splash=/usr/share/plymouth/themes/mint-logo/mint-logo.plymouth
     if [ -e "$splash" ] && ! update-alternatives --query default.plymouth 2>/dev/null | grep -qx "Value: $splash"; then
         update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$splash" 200
         update-alternatives --set default.plymouth "$splash"
         if [ -n "$2" ]; then update-initramfs -u || true; fi
     fi
-    # Már telepített rendszeren az indítómenü felirata is frissüljön.
+    # On an installed system, update the boot menu too.
     if [ -n "$2" ] && [ -s /boot/grub/grub.cfg ]; then update-grub || true; fi
 fi
 EOF
@@ -503,31 +504,31 @@ EOF
 set -e
 if [ "$1" = remove ]; then
     rm -f /etc/linuxmint/info
-    dpkg-divert --package mint-kde-desktop --remove --rename /etc/linuxmint/info
+    dpkg-divert --package plasmint-desktop --remove --rename /etc/linuxmint/info
 fi
 EOF
     chmod 755 "$dir/DEBIAN/preinst" "$dir/DEBIAN/postinst" "$dir/DEBIAN/postrm"
 
-    # A Mint telepítője csak a LightDM-hez tudja beírni az automatikus bejelentkezést.
-    # Az első induláskor ez viszi át az SDDM beállításai közé.
-    # Live módban pedig kikapcsolja a képernyőzárat és az altatást, hogy telepítés közben ne zavarjon.
-    printf '[Service]\nExecStartPre=-/usr/lib/mint-kde/session-setup\n' \
-        > "$dir/usr/lib/systemd/system/sddm.service.d/mint-kde.conf"
-    cat > "$dir/usr/lib/mint-kde/session-setup" <<'EOF'
+    # Mint's installer can only set up automatic login for LightDM.
+    # This carries it over to SDDM at the first boot.
+    # In live mode it turns off the screen lock and sleep, so that they don't interrupt the installation.
+    printf '[Service]\nExecStartPre=-/usr/lib/plasmint/session-setup\n' \
+        > "$dir/usr/lib/systemd/system/sddm.service.d/plasmint.conf"
+    cat > "$dir/usr/lib/plasmint/session-setup" <<'EOF'
 #!/bin/sh
 if grep -qw 'boot=casper' /proc/cmdline; then
     printf '[Daemon]\nAutolock=false\nLockOnResume=false\n' > /etc/xdg/kscreenlockerrc
     printf '[AC][SuspendAndShutdown]\nAutoSuspendAction=0\n\n[AC][Display]\nTurnOffDisplayWhenIdle=false\n\n[Battery][SuspendAndShutdown]\nAutoSuspendAction=0\n' > /etc/xdg/powerdevilrc
     printf '[Basic Settings]\nIndexing-Enabled=false\n' > /etc/xdg/baloofilerc
     printf '[Wallet]\nEnabled=false\n' > /etc/xdg/kwalletrc
-    # A telepítő setxkbmap-pel vált billentyűzetet, ami csak X11 alatt hat. Waylanden más kiosztással
-    # íródna be a jelszó, mint amit a telepített rendszer használ.
+    # The installer switches the keyboard with setxkbmap, which only works on X11. On Wayland the
+    # password would be typed with a different layout than the installed system uses.
     if [ -e /usr/share/xsessions/plasmax11.desktop ] && [ -f /etc/sddm.conf ]; then
         sed -i 's/^Session=.*/Session=plasmax11.desktop/' /etc/sddm.conf
     fi
     exit 0
 fi
-# Első belépéskor a Wayland-munkamenet legyen kiválasztva.
+# Preselect the Wayland session for the first login.
 if [ ! -e /var/lib/sddm/state.conf ] && [ -d /var/lib/sddm ]; then
     printf '[Last]\nSession=/usr/share/wayland-sessions/plasma.desktop\n' > /var/lib/sddm/state.conf
     chown sddm:sddm /var/lib/sddm/state.conf
@@ -544,10 +545,10 @@ rm -f "$src"
 rmdir /etc/lightdm 2>/dev/null
 exit 0
 EOF
-    chmod 755 "$dir/usr/lib/mint-kde/session-setup"
+    chmod 755 "$dir/usr/lib/plasmint/session-setup"
 
-    # A Discover helyére a Mint Szoftverkezelője kerül a tálcán (felhasználónként egyszer fut le).
-    cat > "$dir/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/mint-kde-launchers.js" <<'EOF'
+    # Pin Mint's Software Manager in place of Discover (runs once per user).
+    cat > "$dir/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/plasmint-launchers.js" <<'EOF'
 panels().forEach(function (panel) {
     panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
         tasks.currentConfigGroup = ["General"];
@@ -561,28 +562,28 @@ panels().forEach(function (panel) {
     });
 });
 EOF
-    # A Mint-programok (üdvözlő, rendszerinfó) emblémája a mint-artwork csomagban van, ami a témákkal
-    # együtt törlődik. Más mappába kerül, mint az eredeti, így nem ütközik vele.
+    # The logo in Mint's tools (welcome screen, system information) is in mint-artwork, which goes away
+    # with the themes. Copied to a different folder than the original, so that they never clash.
     local icon icons="$dir/usr/share/icons/hicolor/scalable/places"
     mkdir -p "$icons"
     for icon in /usr/share/icons/hicolor/scalable/apps/linuxmint-logo*.svg; do
         if [ -e "$icon" ]; then cp -L "$icon" "$icons/"; fi
     done
-    if [ ! -e "$icons/linuxmint-logo-ring-symbolic.svg" ]; then warn "Nem találom a Mint emblémáját."; fi
+    if [ ! -e "$icons/linuxmint-logo-ring-symbolic.svg" ]; then warn "Mint's logo was not found."; fi
     chmod -R u=rwX,go=rX "$dir/usr/share/icons"
     add_wallpapers "$dir/usr/share/wallpapers"
 
-    # A Kickoff Tabs widget a szkript végén, a jelölősor után van becsomagolva.
+    # The Kickoff Tabs widget is embedded at the end of this script, after the marker line.
     local applet="$dir/usr/share/plasma/plasmoids/studio.hassel.kickofftabs"
     mkdir -p "$applet"
     sed '1,/^__KICKOFF_TABS__$/d' "$(readlink -f "$0")" | base64 -d | tar -xJ --no-same-owner -C "$applet"
-    [ -f "$applet/metadata.json" ] || die "Hiányos a szkript: nincs benne a Kickoff widget. Töltsd le újra."
+    [ -f "$applet/metadata.json" ] || die "The script is incomplete: the Kickoff widget is missing. Download it again."
     find "$dir" -type d -exec chmod 755 {} +
 }
 
-# A Mint telepítője a másolás után egyetlen apt-paranccsal törli a "live" csomagokat. Ami közülük a
-# KDE-nek kell (pl. a partíciókezelőnek az fdisk), azt ki kell venni a listából: különben az apt
-# i386-os pótlékot telepítene, vagy a KDE egy részét is törölné.
+# After copying, Mint's installer removes the "live" packages with a single apt command. Those that
+# KDE needs (such as fdisk for the partition manager) must leave that list: otherwise apt would
+# install i386 replacements, or remove a part of KDE.
 filter_live_packages() {
     local file=$1 p list=() ok=() protect out bad
     while read -r p; do if installed "$p"; then list+=("$p"); fi; done < <(tr -s ' \t' '\n\n' < "$file" | sort -u)
@@ -595,21 +596,21 @@ filter_live_packages() {
     }
     if harmful "${list[@]}"; then
         for p in "${list[@]}"; do
-            if harmful "$p"; then warn "a telepítő nem törli, mert szükséges: $p"; else ok+=("$p"); fi
+            if harmful "$p"; then warn "the installer won't remove it, because it is needed: $p"; else ok+=("$p"); fi
         done
         list=("${ok[@]}")
-        if harmful "${list[@]}"; then die "A live csomagok listája a KDE-t is érintené, leálltam."; fi
+        if harmful "${list[@]}"; then die "The list of live packages would affect KDE, stopping."; fi
     fi
     printf '%s\n' "${list[@]}" > "$file"
-    echo "A telepítő ${#list[@]} live csomagot fog törölni."
+    echo "The installer will remove ${#list[@]} live packages."
 }
 
-# A megadott csomaglistából azok, amelyek a PURGE listára illenek.
+# Those of the given packages that match the PURGE list.
 purge_candidates() {
     local glob p
     set -f
     for glob in $PURGE; do
-        # Telepített rendszeren a programok (böngésző, levelező) ebben tarthatják a mentett jelszavakat.
+        # On an installed system, programs (browser, mail) may keep saved passwords in it.
         if [ "${MODE:-iso}" = installed ] && [ "$glob" = gnome-keyring ]; then continue; fi
         while read -r p; do
             # shellcheck disable=SC2053
@@ -623,44 +624,44 @@ convert_system() {
     export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
     local APT=(apt-get -y -q -o Dpkg::Options::=--force-confold)
     local p tmp
-    [ -e /etc/linuxmint/info ] || die "Ez nem Linux Mint rendszer (nincs /etc/linuxmint/info)."
+    [ -e /etc/linuxmint/info ] || die "This is not Linux Mint (there is no /etc/linuxmint/info)."
 
-    say "Csomaglisták frissítése"
-    apt-get update -q -o APT::Update::Error-Mode=any || die "Az apt update nem sikerült. Van internet?"
+    say "Updating the package lists"
+    apt-get update -q -o APT::Update::Error-Mode=any || die "apt update failed. Is there an internet connection?"
 
-    # --- KDE telepítése
+    # --- installing KDE
     local want=() missing=()
     for p in $KDE_REQUIRED; do if available "$p"; then want+=("$p"); else missing+=("$p"); fi; done
-    [ ${#missing[@]} -eq 0 ] || die "Hiányzó csomagok a tárolóban: ${missing[*]}"
-    for p in $KDE_OPTIONAL; do if available "$p"; then want+=("$p"); else warn "nem elérhető, kihagyva: $p"; fi; done
+    [ ${#missing[@]} -eq 0 ] || die "Missing from the repositories: ${missing[*]}"
+    for p in $KDE_OPTIONAL; do if available "$p"; then want+=("$p"); else warn "not available, skipped: $p"; fi; done
 
-    say "KDE Plasma telepítése (${#want[@]} fő csomag és függőségeik)"
+    say "Installing KDE Plasma (${#want[@]} main packages and their dependencies)"
     tmp=$(mktemp -d)
     chmod 755 "$tmp"
     local depends; depends=$(printf '%s, ' "${want[@]}")
     build_metapackage "$tmp/pkg" "${depends%, }"
-    dpkg-deb --root-owner-group -b "$tmp/pkg" "$tmp/mint-kde-desktop.deb" >/dev/null
+    dpkg-deb --root-owner-group -b "$tmp/pkg" "$tmp/plasmint-desktop.deb" >/dev/null
     for p in sddm lightdm; do echo "$p shared/default-x-display-manager select sddm" | debconf-set-selections; done
-    # Az ajánlott csomagok behoznák a Discovert, a snapd-t és az unattended-upgradest.
-    "${APT[@]}" install --no-install-recommends "$tmp/mint-kde-desktop.deb"
+    # Recommended packages would bring in Discover, snapd and unattended-upgrades.
+    "${APT[@]}" install --no-install-recommends "$tmp/plasmint-desktop.deb"
     if installed libreoffice-core && available libreoffice-kf6; then
-        "${APT[@]}" install --no-install-recommends libreoffice-kf6 || warn "a LibreOffice KDE-s felülete kimaradt"
+        "${APT[@]}" install --no-install-recommends libreoffice-kf6 || warn "LibreOffice's KDE integration was skipped"
     fi
-    # Ezzel egy korábban telepített KDE-s Mint is frissíthető: sudo apt install ./mint-kde-desktop.deb
-    if [ "${MODE:-iso}" = iso ]; then cp "$tmp/mint-kde-desktop.deb" /root/; fi
+    # Updates an earlier installation: sudo apt install ./plasmint-desktop.deb
+    if [ "${MODE:-iso}" = iso ]; then cp "$tmp/plasmint-desktop.deb" /root/; fi
     rm -rf "$tmp"
 
-    # --- Cinnamon és a fölösleges csomagok eltávolítása
-    say "Cinnamon, GTK-témák, ikoncsomagok és kettőződő programok eltávolítása"
+    # --- removing Cinnamon and the unneeded packages
+    say "Removing Cinnamon, GTK themes, icon packs and duplicate programs"
     local keep=() purge=() purge_set all
     for p in $KEEP; do if installed "$p"; then keep+=("$p"); fi; done
-    keep+=(mint-kde-desktop)
+    keep+=(plasmint-desktop)
     all=$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^[ih]i/{print $2}' | sort -u)
     mapfile -t purge < <(purge_candidates "$all")
-    [ ${#purge[@]} -gt 0 ] || { warn "Nincs mit eltávolítani."; return 0; }
+    [ ${#purge[@]} -gt 0 ] || { warn "Nothing to remove."; return 0; }
     purge_set=$(printf '%s\n' "${purge[@]}" | sort -u)
 
-    # Amit a Mint gyűjtőcsomagjai húztak be, és nem töröljük, az maradjon is meg.
+    # Whatever Mint's metapackages pulled in and we don't remove should stay.
     local metas; metas=$(grep -E '^(mint-meta-|cinnamon-desktop-environment$|cinnamon-core$)' <<< "$all" || true)
     if [ -n "$metas" ]; then
         # shellcheck disable=SC2086
@@ -671,27 +672,27 @@ convert_system() {
     fi
     apt-mark manual "${keep[@]}" >/dev/null
 
-    # Próbafutás: elvinne-e valamit, amit meg akarunk tartani?
+    # Dry run: would it take anything we want to keep?
     mapfile -t purge <<< "$purge_set"
     if [ -n "$(would_remove purge "${purge[@]}" | in_keep)" ]; then
         local ok=() hit
         for p in "${purge[@]}"; do
             hit=$(would_remove purge "$p" | in_keep | tr '\n' ' ')
-            if [ -n "$hit" ]; then warn "$p marad, mert szükséges ehhez: $hit"; else ok+=("$p"); fi
+            if [ -n "$hit" ]; then warn "$p stays, because it is needed by: $hit"; else ok+=("$p"); fi
         done
         purge=("${ok[@]}")
-        [ -z "$(would_remove purge "${purge[@]}" | in_keep)" ] || die "Az eltávolítás védett csomagot is érintene, leálltam."
+        [ -z "$(would_remove purge "${purge[@]}" | in_keep)" ] || die "The removal would affect a protected package, stopping."
     fi
     "${APT[@]}" purge "${purge[@]}"
-    [ -z "$(would_remove autoremove | in_keep)" ] || die "Az autoremove védett csomagot is érintene, leálltam."
+    [ -z "$(would_remove autoremove | in_keep)" ] || die "autoremove would affect a protected package, stopping."
     "${APT[@]}" autoremove --purge
 
-    # A Debian hátterei és arculata (desktop-base) nem kell. A maradék beállításfájljával együtt a
-    # névjegy és az indítókép beállítása is elveszhet, ezért a csomagunk még egyszer elvégzi.
+    # Debian's branding (desktop-base) is not needed. Purging its leftover configuration can also undo
+    # our About page and boot splash settings, so our package applies them once more.
     dpkg --purge desktop-base 2>/dev/null || true
-    dpkg-reconfigure -f noninteractive mint-kde-desktop
+    dpkg-reconfigure -f noninteractive plasmint-desktop
 
-    # --- Bejelentkezőképernyő és alapértelmezett program
+    # --- login screen and default programs
     echo /usr/bin/sddm > /etc/X11/default-display-manager
     ln -sf /usr/lib/systemd/system/sddm.service /etc/systemd/system/display-manager.service
     if [ "${MODE:-iso}" = iso ]; then
@@ -701,51 +702,51 @@ convert_system() {
     update-alternatives --set x-terminal-emulator /usr/bin/konsole >/dev/null 2>&1 || true
     glib-compile-schemas /usr/share/glib-2.0/schemas 2>/dev/null || true
 
-    # --- Klasszikus Kickoff az alapértelmezett panelen
-    # A gyári panelsablon másolata a /usr/local alatt, ami elsőbbséget élvez. (Utólag, induláskor
-    # kicserélni a menüt nem jó: attól a panel meg sem jelenik.)
+    # --- classic Kickoff in the default panel
+    # A copy of the stock panel template under /usr/local, which takes precedence. (Swapping the menu
+    # later, at startup, does not work: the panel would not appear at all.)
     if [ "$KICKOFF_TABS" = 1 ]; then
         local tpl=plasma/layout-templates/org.kde.plasma.desktop.defaultPanel
         if grep -q '^panel.addWidget("org.kde.plasma.kickoff")' "/usr/share/$tpl/contents/layout.js" 2>/dev/null; then
             mkdir -p /usr/local/share/plasma/layout-templates
             cp -rT "/usr/share/$tpl" "/usr/local/share/$tpl"
-            cat > /tmp/mint-kde-menu.js <<'EOF'
+            cat > /tmp/plasmint-menu.js <<'EOF'
 var menu = panel.addWidget("studio.hassel.kickofftabs")
 menu.currentConfigGroup = ["General"]
 menu.writeConfig("favorites", ["preferred://browser", "org.kde.dolphin.desktop", "mintinstall-kde.desktop", "systemsettings.desktop", "org.kde.konsole.desktop"])
 menu.writeConfig("systemApplications", ["systemsettings.desktop", "org.kde.kinfocenter.desktop", "mintinstall-kde.desktop", "mintupdate-kde.desktop"])
 EOF
-            sed -i -e '/^panel.addWidget("org.kde.plasma.kickoff")/{r /tmp/mint-kde-menu.js' -e 'd}' "/usr/local/share/$tpl/contents/layout.js"
-            rm -f /tmp/mint-kde-menu.js
+            sed -i -e '/^panel.addWidget("org.kde.plasma.kickoff")/{r /tmp/plasmint-menu.js' -e 'd}' "/usr/local/share/$tpl/contents/layout.js"
+            rm -f /tmp/plasmint-menu.js
         else
-            warn "Az alap panelsablon megváltozott, a Plasma saját menüje marad. A klasszikus az Alternatívák között választható."
+            warn "The stock panel template has changed, so Plasma's own menu stays. The classic one is under "Show Alternatives"."
         fi
     fi
 
-    # --- Ellenőrzés
-    say "Ellenőrzés"
-    for p in "${keep[@]}" $KDE_REQUIRED; do installed "$p" || die "Hiányzik az átalakítás után: $p"; done
-    [ -z "$(dpkg --audit)" ] || die "Félig telepített csomagok maradtak (dpkg --audit)."
-    apt-get check -q >/dev/null || die "Sérült függőségek maradtak."
-    [ -e /usr/share/wayland-sessions/plasma.desktop ] || die "Nincs Plasma-munkamenet."
-    if installed desktop-base; then die "A desktop-base csomag bent maradt."; fi
-    grep -qx "EDITION=\"$EDITION\"" /etc/linuxmint/info || die "A kiadás neve nem íródott át."
+    # --- checks
+    say "Checking"
+    for p in "${keep[@]}" $KDE_REQUIRED; do installed "$p" || die "Missing after the conversion: $p"; done
+    [ -z "$(dpkg --audit)" ] || die "There are half-installed packages (dpkg --audit)."
+    apt-get check -q >/dev/null || die "There are broken dependencies."
+    [ -e /usr/share/wayland-sessions/plasma.desktop ] || die "There is no Plasma session."
+    if installed desktop-base; then die "The desktop-base package is still installed."; fi
+    grep -qx "EDITION=\"$EDITION\"" /etc/linuxmint/info || die "The edition's name was not updated."
     if [ -f /root/manifest-remove ]; then filter_live_packages /root/manifest-remove; fi
-    echo "Megmaradt Mint-eszközök: $(printf '%s ' "${keep[@]}")"
+    echo "Kept: $(printf '%s ' "${keep[@]}")"
     apt-get clean
 }
 
-# ================================================================== 2. rész: ISO
+# ================================================================== part 2: ISO
 
 ensure_tools() {
     local t miss=0
     for t in unsquashfs mksquashfs xorriso curl; do command -v "$t" >/dev/null || miss=1; done
     [ $miss -eq 1 ] || return 0
-    say "Hiányzó eszközök telepítése"
+    say "Installing missing tools"
     if command -v apt-get >/dev/null; then apt-get update -q && apt-get install -y -q squashfs-tools xorriso curl
     elif command -v dnf >/dev/null; then dnf install -y squashfs-tools xorriso curl
     elif command -v pacman >/dev/null; then pacman -Sy --noconfirm squashfs-tools libisoburn curl
-    else die "Telepítsd ezeket: squashfs-tools, xorriso, curl"; fi
+    else die "Install these: squashfs-tools, xorriso, curl"; fi
 }
 
 ROOT="" WORK=""
@@ -759,60 +760,60 @@ unmount_all() {
 
 check_iso() {
     local iso=$1 sums expected actual
-    say "Az ISO ellenőrzőösszege"
+    say "Verifying the ISO"
     sums=$(curl -fsSL -m 30 "$MIRROR/sha256sum.txt" 2>/dev/null || true)
     expected=$(awk -v n="$ISO_NAME" '{sub(/^\*/,"",$2)} $2==n{print $1}' <<< "$sums")
     actual=$(sha256sum "$iso" | cut -d' ' -f1)
-    if [ -n "$expected" ] && [ "$actual" = "$expected" ]; then echo "Egyezik a hivatalossal."
+    if [ -n "$expected" ] && [ "$actual" = "$expected" ]; then echo "Matches the official checksum."
     elif [ "$(basename "$iso")" = "$ISO_NAME" ] && [ -n "$expected" ]; then
-        die "Az ISO sérült vagy módosított (sha256: $actual). Töröld, és töltsd le újra."
-    else warn "Nem tudtam összevetni a hivatalossal. sha256: $actual"; fi
+        die "The ISO is damaged or modified (sha256: $actual). Delete it and download it again."
+    else warn "Could not compare it with the official checksum. sha256: $actual"; fi
 }
 
 build_iso() {
     local iso=${1:-} out=${2:-} self free
     self=$(readlink -f "$0")
-    [ "$(uname -m)" = x86_64 ] || die "x86-64-es gép kell hozzá (ez: $(uname -m)). Apple Silicon Macen nem fut."
+    [ "$(uname -m)" = x86_64 ] || die "This needs an x86-64 machine (this one is $(uname -m))."
     ensure_tools
 
     local base=${WORKDIR:-$PWD}
     mkdir -p "$base"
     case "$(stat -f -c %T "$base")" in
-        v9fs|9p|drvfs|fuseblk|msdos|exfat|vfat|ntfs*) die "A munkakönyvtár ($base) Windows-os meghajtón van. Indítsd a Linux saját mappájából: cd ~";;
+        v9fs|9p|drvfs|fuseblk|msdos|exfat|vfat|ntfs*) die "The working directory ($base) is on a Windows or removable drive. Start it from a Linux folder: cd ~";;
     esac
     free=$(df -BG --output=avail "$base" | tail -1 | tr -dc 0-9)
-    [ "$free" -ge "${MIN_FREE_GB:-25}" ] || die "Kb. 25 GB szabad hely kell itt: $base (most $free GB van)."
+    [ "$free" -ge "${MIN_FREE_GB:-25}" ] || die "About 25 GB of free space is needed in $base (there is $free GB)."
 
     if [ -z "$iso" ]; then
         iso="$base/$ISO_NAME"
-        say "Linux Mint 27 letöltése (kb. 3 GB)"
-        curl -fL -C - --retry 5 -o "$iso" "$MIRROR/$ISO_NAME" || [ -s "$iso" ] || die "A letöltés nem sikerült."
+        say "Downloading Linux Mint 27 (about 3 GB)"
+        curl -fL -C - --retry 5 -o "$iso" "$MIRROR/$ISO_NAME" || [ -s "$iso" ] || die "The download failed."
     fi
-    [ -f "$iso" ] || die "Nincs ilyen fájl: $iso"
+    [ -f "$iso" ] || die "No such file: $iso"
     iso=$(readlink -f "$iso")
-    out=${out:-$base/linuxmint-kde-64bit.iso}
-    [ "$(readlink -f "$out")" != "$iso" ] || die "A kimenet nem lehet ugyanaz, mint a bemenet."
+    out=${out:-$base/plasmint-27-64bit.iso}
+    [ "$(readlink -f "$out")" != "$iso" ] || die "The output cannot be the same file as the input."
     check_iso "$iso"
 
-    local work; work=$(mktemp -d "$base/mint-kde-work.XXXXXX")
+    local work; work=$(mktemp -d "$base/plasmint-work.XXXXXX")
     ROOT="$work/root"
     WORK=$work
-    trap 'unmount_all; warn "Félbeszakadt. Ez a munkakönyvtár törölhető: $WORK"' EXIT
+    trap 'unmount_all; warn "Interrupted. This working directory can be deleted: $WORK"' EXIT
     trap 'exit 130' INT TERM
 
-    say "Az ISO kicsomagolása"
+    say "Unpacking the ISO"
     mkdir "$work/iso"
     xorriso -osirrox on -indev "$iso" -extract /casper "$work/iso/casper" \
-        2> "$work/xorriso.log" || { tail -5 "$work/xorriso.log" >&2; die "Az ISO nem olvasható."; }
-    xorriso -osirrox on -indev "$iso" -extract /md5sum.txt "$work/iso/md5sum.txt" 2>/dev/null || warn "nincs md5sum.txt az ISO-n"
+        2> "$work/xorriso.log" || { tail -5 "$work/xorriso.log" >&2; die "The ISO cannot be read."; }
+    xorriso -osirrox on -indev "$iso" -extract /md5sum.txt "$work/iso/md5sum.txt" 2>/dev/null || warn "there is no md5sum.txt on the ISO"
     chmod -R u+w "$work/iso"
     local sq="$work/iso/casper/filesystem.squashfs" comp
-    [ -f "$sq" ] || die "Ismeretlen ISO-felépítés (nincs casper/filesystem.squashfs)."
+    [ -f "$sq" ] || die "Unknown ISO layout (there is no casper/filesystem.squashfs)."
     comp=$(unsquashfs -s "$sq" | awk '/^Compression/{print $2}')
     unsquashfs -no-progress -d "$ROOT" "$sq" >/dev/null
     rm "$sq"
 
-    say "Átalakítás a kicsomagolt rendszerben"
+    say "Converting the unpacked system"
     local had_lists=0 boot_before machine_id=""
     if compgen -G "$ROOT/var/lib/apt/lists/*Packages*" >/dev/null; then had_lists=1; fi
     boot_before=$(ls -A "$ROOT/boot")
@@ -822,27 +823,27 @@ build_iso() {
     mount --bind /dev "$ROOT/dev"
     mount -t devpts -o gid=5,mode=620 devpts "$ROOT/dev/pts"
     mount -t tmpfs tmpfs "$ROOT/run"
-    if [ -e "$ROOT/etc/resolv.conf" ] || [ -L "$ROOT/etc/resolv.conf" ]; then mv "$ROOT/etc/resolv.conf" "$ROOT/etc/resolv.conf.mint-kde"; fi
+    if [ -e "$ROOT/etc/resolv.conf" ] || [ -L "$ROOT/etc/resolv.conf" ]; then mv "$ROOT/etc/resolv.conf" "$ROOT/etc/resolv.conf.plasmint"; fi
     cat /etc/resolv.conf > "$ROOT/etc/resolv.conf"
     printf '#!/bin/sh\nexit 101\n' > "$ROOT/usr/sbin/policy-rc.d"
     chmod 755 "$ROOT/usr/sbin/policy-rc.d"
-    cp "$self" "$ROOT/root/mint-kde.sh"
+    cp "$self" "$ROOT/root/plasmint.sh"
     local remove_list="$work/iso/casper/filesystem.manifest-remove"
     if [ -f "$remove_list" ]; then cp "$remove_list" "$ROOT/root/manifest-remove"; fi
 
     chroot "$ROOT" /usr/bin/env -i HOME=/root TERM="${TERM:-dumb}" PATH=/usr/sbin:/usr/bin:/sbin:/bin \
-        http_proxy="${http_proxy:-}" https_proxy="${https_proxy:-}" bash /root/mint-kde.sh --inside-chroot
+        http_proxy="${http_proxy:-}" https_proxy="${https_proxy:-}" bash /root/plasmint.sh --inside-chroot
 
     if [ -f "$ROOT/root/manifest-remove" ]; then
         cat "$ROOT/root/manifest-remove" > "$remove_list"
         rm -f "$ROOT/root/manifest-remove"
     fi
 
-    mv "$ROOT/root/mint-kde-desktop.deb" "$(dirname "$out")/mint-kde-desktop.deb"
+    mv "$ROOT/root/plasmint-desktop.deb" "$(dirname "$out")/plasmint-desktop.deb"
 
-    # --- takarítás a rendszerképben
-    rm -f "$ROOT/root/mint-kde.sh" "$ROOT/usr/sbin/policy-rc.d" "$ROOT/etc/resolv.conf"
-    if [ -e "$ROOT/etc/resolv.conf.mint-kde" ] || [ -L "$ROOT/etc/resolv.conf.mint-kde" ]; then mv "$ROOT/etc/resolv.conf.mint-kde" "$ROOT/etc/resolv.conf"; fi
+    # --- cleaning up the system image
+    rm -f "$ROOT/root/plasmint.sh" "$ROOT/usr/sbin/policy-rc.d" "$ROOT/etc/resolv.conf"
+    if [ -e "$ROOT/etc/resolv.conf.plasmint" ] || [ -L "$ROOT/etc/resolv.conf.plasmint" ]; then mv "$ROOT/etc/resolv.conf.plasmint" "$ROOT/etc/resolv.conf"; fi
     unmount_all
     if [ -f "$ROOT/etc/machine-id" ]; then
         if [ -n "$machine_id" ]; then echo "$machine_id" > "$ROOT/etc/machine-id"; else : > "$ROOT/etc/machine-id"; fi
@@ -851,22 +852,22 @@ build_iso() {
     local f
     while read -r f; do [ -z "$f" ] || rm -f "${ROOT:?}/boot/$f"; done < <(comm -13 <(sort <<< "$boot_before") <(ls -A "$ROOT/boot" | sort))
 
-    say "Csomaglisták frissítése az ISO-n"
+    say "Updating the package lists on the ISO"
     local casper="$work/iso/casper"
     chroot "$ROOT" dpkg-query -W --showformat='${Package} ${Version}\n' > "$casper/filesystem.manifest"
     if [ -f "$casper/filesystem.size" ]; then du -sx --block-size=1 "$ROOT" | cut -f1 > "$casper/filesystem.size"; fi
 
-    say "Tömörítés ($comp) - ez a leghosszabb lépés"
+    say "Compressing ($comp) - this is the longest step"
     mksquashfs "$ROOT" "$sq" -comp "$comp" -b 1M -noappend -no-progress >/dev/null
 
-    # --- md5sum.txt: a megváltozott fájlok sorai
+    # --- md5sum.txt: lines of the changed files
     [ ! -f "$work/iso/md5sum.txt" ] || while read -r f; do
         local rel="./casper/${f#"$casper"/}" sum
         sum=$(md5sum "$f" | cut -d' ' -f1)
         sed -i -E "s|^[0-9a-f]{32}( [ *])$rel\$|$sum\1$rel|" "$work/iso/md5sum.txt"
     done < <(find "$casper" -maxdepth 1 -type f)
 
-    say "A kiadás neve az indítómenükben"
+    say "Updating the boot menus"
     local boot
     for boot in boot/grub/grub.cfg boot/grub/loopback.cfg isolinux/live.cfg isolinux/menu.cfg; do
         mkdir -p "$work/iso/$(dirname "$boot")"
@@ -881,8 +882,8 @@ build_iso() {
         echo "$boot"
     done
 
-    say "Az új ISO összeállítása"
-    [ ! -f "$out" ] || mv "$out" "$out.regi"
+    say "Assembling the new ISO"
+    [ ! -f "$out" ] || mv "$out" "$out.old"
     local maps=() uuid=() stamp volid
     for f in filesystem.squashfs filesystem.manifest filesystem.manifest-remove filesystem.size; do
         if [ -f "$casper/$f" ]; then maps+=(-map "$casper/$f" "/casper/$f"); fi
@@ -891,76 +892,78 @@ build_iso() {
         if [ -f "$work/iso/$boot" ]; then maps+=(-map "$work/iso/$boot" "/$boot"); fi
     done
     if [ -f "$work/iso/md5sum.txt" ]; then maps+=(-map "$work/iso/md5sum.txt" /md5sum.txt); fi
-    # Az eredeti kötetazonosító megmarad, mert a rendszerbetöltő kereshet rá.
+    # Keep the original volume id, because the boot loader may look for it.
     stamp=$(dd if="$iso" bs=1 skip=$((32768 + 830)) count=16 status=none | tr -dc 0-9)
     if [ ${#stamp} -eq 16 ]; then uuid=(-volume_date uuid "$stamp"); fi
-    volid=$(dd if="$iso" bs=1 skip=$((32768 + 40)) count=32 status=none | sed 's/ *$//; s/Cinnamon/KDE Plasma/')
-    # A "replay" az eredeti BIOS- és UEFI-indítást (a Secure Bootos aláírt betöltővel együtt) viszi tovább.
+    volid=$(dd if="$iso" bs=1 skip=$((32768 + 40)) count=32 status=none | sed 's/ *$//; s/Cinnamon.*/Plasma unofficial/')
+    # "replay" carries over the original BIOS and UEFI boot setup, including the signed Secure Boot loader.
     xorriso -indev "$iso" -outdev "$out" -boot_image any replay -volid "${volid:0:32}" "${uuid[@]}" "${maps[@]}" \
-        2> "$work/xorriso.log" || { tail -15 "$work/xorriso.log" >&2; die "Az ISO összeállítása nem sikerült."; }
+        2> "$work/xorriso.log" || { tail -15 "$work/xorriso.log" >&2; die "Assembling the ISO failed."; }
 
     trap - EXIT INT TERM
-    # Csak a saját, frissen létrehozott munkakönyvtárat töröljük, és csak ha semmi nincs alá csatolva.
-    if [ "${KEEP_WORK:-0}" = 1 ] || grep -q " $work/" /proc/mounts; then warn "A munkakönyvtár megmaradt: $work"
+    # Delete only our own, freshly created working directory, and only if nothing is mounted under it.
+    if [ "${KEEP_WORK:-0}" = 1 ] || grep -q " $work/" /proc/mounts; then warn "The working directory was kept: $work"
     else rm -rf --one-file-system "$work"; fi
     if [ -n "${SUDO_UID:-}" ]; then chown "$SUDO_UID:${SUDO_GID:-$SUDO_UID}" "$out" "$iso" 2>/dev/null || true; fi
-    if [ -n "${SUDO_UID:-}" ]; then chown "$SUDO_UID" "$(dirname "$out")/mint-kde-desktop.deb" || true; fi
-    say "Kész: $out ($(du -h "$out" | cut -f1))"
+    if [ -n "${SUDO_UID:-}" ]; then chown "$SUDO_UID" "$(dirname "$out")/plasmint-desktop.deb" || true; fi
+    say "Done: $out ($(du -h "$out" | cut -f1))"
     sha256sum "$out"
 }
 
-# ================================================================== 3. rész: telepített rendszer
+# ================================================================== part 3: installed system
 
 convert_installed() {
-    local self free all answer unit=mint-kde-convert log=/var/log/mint-kde.log client
+    local self free all answer unit=plasmint-convert log=/var/log/plasmint.log client
     MODE=installed
     self=$(readlink -f "$0")
-    grep -qx 'RELEASE=27' /etc/linuxmint/info 2>/dev/null || die "Ez csak Linux Mint 27-en próbált, itt nem indulok el."
-    [ ! -d /run/live ] && ! grep -q 'boot=casper' /proc/cmdline || die "Ez egy pendrive-ról futó rendszer, nem telepített."
-    if systemctl is-active -q "$unit"; then die "Az átalakítás már fut. Napló: $log"; fi
+    if installed mint-kde-desktop; then die "KDE Plasma is already set up here by an earlier version."; fi
+    grep -qx 'RELEASE=27' /etc/linuxmint/info 2>/dev/null || die "This has only been tested on Linux Mint 27, so it won't start here."
+    [ ! -d /run/live ] && ! grep -q 'boot=casper' /proc/cmdline || die "This is a live session, not an installed system."
+    if systemctl is-active -q "$unit"; then die "The conversion is already running. Log: $log"; fi
     free=$(df -BM --output=avail / | tail -1 | tr -dc 0-9)
-    [ "$free" -ge 6000 ] || die "Legalább 6 GB szabad hely kell (most $free MB van)."
+    [ "$free" -ge 6000 ] || die "At least 6 GB of free space is needed (there is $free MB)."
 
     all=$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^[ih]i/{print $2}' | sort -u)
-    say "Ezek a csomagok el lesznek távolítva"
+    say "These packages will be removed"
     purge_candidates "$all" | tr '\n' ' ' | fold -s -w 100
-    printf '\n\nA helyükre a KDE Plasma és a KDE programjai kerülnek. A saját fájljaid megmaradnak.\n'
-    printf 'Előtte készíts pillanatképet a Timeshifttel: az a visszaút, ha valami nem tetszik.\n'
+    printf '\n\nKDE Plasma and the KDE programs take their place. Your own files stay.\n'
+    printf 'Take a Timeshift snapshot first: that is the way back if you change your mind.\n'
     if [ "$1" != --yes ]; then
-        printf 'Mehet? Írd be, hogy igen: '
+        printf 'Continue? Type yes: '
         read -r answer || answer=""
-        [ "$answer" = igen ] || die "Nem történt semmi."
+        [ "$answer" = yes ] || die "Nothing was changed."
     fi
 
-    # Külön szolgáltatásként fut, így akkor is végigmegy, ha közben a Cinnamon vagy a terminál bezárul.
+    # Runs as a separate service, so it finishes even if Cinnamon or the terminal closes.
     : > "$log"
     systemd-run --quiet --wait --collect --unit="$unit" --service-type=exec \
         -p StandardOutput="append:$log" -p StandardError="append:$log" -E HOME=/root -E TERM=dumb \
         -E http_proxy="${http_proxy:-}" -E https_proxy="${https_proxy:-}" \
-        systemd-inhibit --what=sleep:idle:shutdown --who=mint-kde --why="KDE Plasma telepítése" \
+        systemd-inhibit --what=sleep:idle:shutdown --who=plasmint --why="Installing KDE Plasma" \
         bash "$self" --installed-service &
     client=$!
     tail -n +1 -f --pid="$client" "$log" || true
-    wait "$client" || die "Az átalakítás hibával leállt. Napló: $log"
+    wait "$client" || die "The conversion failed. Log: $log"
 }
 
-# ================================================================== indítás
+# ================================================================== start
 
-[ "$(id -u)" -eq 0 ] || die "Rendszergazdaként indítsd: sudo bash $0 $*"
+[ "$(id -u)" -eq 0 ] || die "Run it as root: sudo bash $0 $*"
 case "${1:-}" in
     --inside-chroot) MODE=iso convert_system ;;
-    --installed) convert_installed "${2:-}" ;;
+    ""|--yes) convert_installed "${1:-}" ;;
+    --iso) shift; build_iso "$@" ;;
     --installed-service)
-        [ ! -e /usr/sbin/policy-rc.d ] || die "Már van /usr/sbin/policy-rc.d a gépen, nem írom felül."
+        [ ! -e /usr/sbin/policy-rc.d ] || die "/usr/sbin/policy-rc.d already exists, it won't be overwritten."
         trap 'rm -f /usr/sbin/policy-rc.d' EXIT
-        # Csomagcsere közben ne álljon le a futó munkamenet és a hálózat.
+        # Keep the running session and the network up while the packages change.
         printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
         chmod 755 /usr/sbin/policy-rc.d
         MODE=installed convert_system
-        say "Kész. Indítsd újra a gépet, és a KDE Plasma fogad." ;;
-    -h|--help) sed -n '3,15p' "$0" | sed 's/^# \{0,1\}//' ;;
-    -*) die "Ismeretlen kapcsoló: $1" ;;
-    *) build_iso "$@" ;;
+        say "Done. Restart the computer, and KDE Plasma will greet you." ;;
+    -h|--help) sed -n '3,17p' "$0" | sed 's/^# \{0,1\}//' ;;
+    -*) die "Unknown option: $1" ;;
+    *) die "Unknown argument: $1" ;;
 esac
 exit 0
 

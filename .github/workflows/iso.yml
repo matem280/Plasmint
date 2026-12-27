@@ -1,46 +1,36 @@
-name: ISO készítése
+# Builds the ISO on GitHub, so you don't need a Linux machine: fork this repository,
+# then open Actions > Build ISO > Run workflow. The result is under Artifacts for one day.
+name: Build ISO
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   iso:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
 
-      - name: Hely felszabadítása
+      - name: Prepare
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
-            /opt/hostedtoolcache /usr/share/swift
-          sudo docker image prune --all --force > /dev/null || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift
+          sudo apt-get update -q
+          sudo apt-get install -y -q squashfs-tools xorriso
           df -h /
 
-      - name: KDE-s Mint ISO összeállítása
+      - name: Build
         run: |
           mkdir -p "$RUNNER_TEMP/iso"
-          sudo WORKDIR="$RUNNER_TEMP/iso" bash mint-kde-iso.sh
+          sudo WORKDIR="$RUNNER_TEMP/iso" bash plasmint.sh --iso
+          ls -la "$RUNNER_TEMP/iso"
 
-      - name: ISO feltöltése
-        uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7
         with:
-          name: linuxmint-kde-64bit
-          path: ${{ runner.temp }}/iso/linuxmint-kde-64bit.iso
-          if-no-files-found: error
+          name: plasmint-27-64bit
+          path: ${{ runner.temp }}/iso/plasmint-27-64bit.iso
           compression-level: 0
           retention-days: 1
-
-      - name: Frissítőcsomag a frissites ágra
-        run: |
-          mkdir /tmp/ag && cd /tmp/ag
-          cp "$RUNNER_TEMP/iso/mint-kde-desktop.deb" .
-          sha256sum mint-kde-desktop.deb | tee sha256.txt
-          dpkg-deb -I mint-kde-desktop.deb
-          git init -q -b frissites
-          git add -A
-          git -c user.name=iso -c user.email=iso@localhost commit -qm "Frissítőcsomag"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" frissites
