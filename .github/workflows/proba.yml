@@ -14,7 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {mod: atalakitas}
+          - {mod: plasmint}
+          - {mod: plasmint-iso}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -34,7 +35,11 @@ jobs:
           mkdir /tmp/iso && cd /tmp/iso
           curl -fsSL --retry 5 -O https://mirrors.edge.kernel.org/linuxmint/stable/27/linuxmint-27-cinnamon-64bit.iso
           curl -fsSL --retry 5 https://mirrors.edge.kernel.org/linuxmint/stable/27/sha256sum.txt | grep cinnamon | sha256sum -c
-          cp "$GITHUB_WORKSPACE/mint-kde-iso.sh" "$GITHUB_WORKSPACE/proba/atalakit.sh"
+          if [ "${{ matrix.mod }}" = plasmint ]; then cp "$GITHUB_WORKSPACE/plasmint.sh" "$GITHUB_WORKSPACE/proba/atalakit.sh"; exit; fi
+          sudo apt-get install -y -q squashfs-tools xorriso > /dev/null
+          mv linuxmint-27-cinnamon-64bit.iso be.iso
+          sudo bash "$GITHUB_WORKSPACE/plasmint.sh" --iso be.iso linuxmint-27-cinnamon-64bit.iso | grep -vE "^(Selecting|Preparing|Unpacking|Setting|Processing|Get:)"
+          rm -f be.iso; ls -la; df -h /; xorriso -indev linuxmint-27-cinnamon-64bit.iso 2>&1 | grep -i volume
 
       - name: Próba
         run: python3 -u proba/proba.py /tmp/iso/linuxmint-27-cinnamon-64bit.iso /tmp/kepek

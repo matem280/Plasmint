@@ -15,19 +15,19 @@ fi
 if [ -e /opt/atalakit.sh ] && [ ! -e /opt/atalakitva ]; then
     mark regi-asztal
     echo "asztal=$XDG_CURRENT_DESKTOP munkamenet=$XDG_SESSION_TYPE terminál=$(readlink -f /etc/alternatives/x-terminal-emulator)"
-    echo "== NEMLEGES VÁLASZ"; { echo zebra; echo nem; } | sudo -S bash /opt/atalakit.sh --installed 2>&1 | tail -8
+    echo "== NEMLEGES VÁLASZ"; { echo zebra; echo nem; } | sudo -S bash /opt/atalakit.sh 2>&1 | tail -8
     echo zebra | sudo -S touch /opt/atalakitva
     echo zebra | sudo -S chmod 666 /dev/ttyS0
     echo "== ÁTALAKÍTÁS"; date
-    setsid x-terminal-emulator -e bash -c 'echo zebra | sudo -S bash /opt/atalakit.sh --installed --yes; sleep 600' > /tmp/term.log 2>&1 < /dev/null &
+    setsid x-terminal-emulator -e bash -c 'echo zebra | sudo -S bash /opt/atalakit.sh --yes; sleep 600' > /tmp/term.log 2>&1 < /dev/null &
     sleep 45; mark atalakitas-kozben
     # Közben "véletlenül" bezárul a terminál.
-    pkill -f 'atalakit.sh --installed --yes'; pkill -x 'gnome-terminal-.*|velocitty'; sleep 5
-    systemctl is-active mint-kde-convert
-    for i in $(seq 240); do systemctl is-active -q mint-kde-convert || break; sleep 5; done
+    pkill -f 'atalakit.sh --yes'; pkill -x 'gnome-terminal-.*|velocitty'; sleep 5
+    systemctl is-active plasmint-convert
+    for i in $(seq 240); do systemctl is-active -q plasmint-convert || break; sleep 5; done
     date; ls -la /etc/sudoers.d /usr/sbin/policy-rc.d 2>&1 | tail -3
-    grep -E '^==>|\[!\]|HIBA|^E:|^W:|dpkg: |upgraded, |rror' /var/log/mint-kde.log | cut -c1-300
-    echo "-- a napló vége"; tail -25 /var/log/mint-kde.log | cut -c1-400
+    grep -E '^==>|\[!\]|ERROR|^E:|^W:|dpkg: |upgraded, |rror' /var/log/plasmint.log | cut -c1-300
+    echo "-- a napló vége"; tail -25 /var/log/plasmint.log | cut -c1-400
     mark atalakitas-utan 6
     mark atalakitas-kesz 5
     echo zebra | sudo -S systemctl poweroff || systemctl poweroff
@@ -48,7 +48,7 @@ df -h /
 mark telepitett-asztal
 echo "== NÉV"; grep -E '^(EDITION|GRUB_TITLE)' /etc/linuxmint/info; grep -E '^(PRETTY|VARIANT|LOGO)' /etc/os-release; cat /etc/issue.net
 echo zebra | sudo -S grep -E "^(menuentry|submenu)" /boot/grub/grub.cfg 2>/dev/null | cut -c1-90
-echo "== csomagok"; dpkg -l desktop-base mint-themes mint-y-icons mint-artwork mint-kde-desktop 2>/dev/null | grep -E '^[a-z]'; ls /usr/share/themes /usr/share/wallpapers | tr '\n' '|'; echo
+echo "== csomagok"; dpkg -l desktop-base mint-themes mint-y-icons mint-artwork plasmint-desktop 2>/dev/null | grep -E '^[a-z]'; ls /usr/share/themes /usr/share/wallpapers | tr '\n' '|'; echo
 echo "indítókép: $(readlink -f /etc/alternatives/default.plymouth)"
 echo "== TÁLCA"; W="gdbus call --session --dest org.kde.StatusNotifierWatcher --object-path /StatusNotifierWatcher --method org.freedesktop.DBus.Properties.Get org.kde.StatusNotifierWatcher RegisteredStatusNotifierItems"; $W
 plasma-apply-lookandfeel -a org.kde.breezedark.desktop; sleep 6; mark telepitett-sotet
