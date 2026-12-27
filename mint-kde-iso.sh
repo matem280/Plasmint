@@ -644,7 +644,7 @@ convert_system() {
     # Az ajánlott csomagok behoznák a Discovert, a snapd-t és az unattended-upgradest.
     "${APT[@]}" install --no-install-recommends "$tmp/mint-kde-desktop.deb"
     if installed libreoffice-core && available libreoffice-kf6; then
-        "${APT[@]}" install --no-install-recommends libreoffice-kf6 || warn "a LibreOffice KDE-s felülete kimaradt"
+        "${APT[@]}" install --no-install-recommends libreoffice-kf6 libreoffice-style-breeze || warn "a LibreOffice KDE-s felülete kimaradt"
     fi
     # Ezzel egy korábban telepített KDE-s Mint is frissíthető: sudo apt install ./mint-kde-desktop.deb
     if [ "${MODE:-iso}" = iso ]; then cp "$tmp/mint-kde-desktop.deb" /root/; fi
