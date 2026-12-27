@@ -645,7 +645,7 @@ convert_system() {
     # Recommended packages would bring in Discover, snapd and unattended-upgrades.
     "${APT[@]}" install --no-install-recommends "$tmp/plasmint-desktop.deb"
     if installed libreoffice-core && available libreoffice-kf6; then
-        "${APT[@]}" install --no-install-recommends libreoffice-kf6 || warn "LibreOffice's KDE integration was skipped"
+        "${APT[@]}" install --no-install-recommends libreoffice-kf6 libreoffice-style-breeze || warn "LibreOffice's KDE integration was skipped"
     fi
     # Updates an earlier installation: sudo apt install ./plasmint-desktop.deb
     if [ "${MODE:-iso}" = iso ]; then cp "$tmp/plasmint-desktop.deb" /root/; fi
