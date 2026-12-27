@@ -14,8 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {mod: uj, iso: '52005473508'}
-          - {mod: frissites, iso: '51983374299'}
+          - {mod: atalakitas}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -30,20 +29,15 @@ jobs:
           ls /usr/share/OVMF
           df -h /
 
-      - name: Az elkészült ISO letöltése
-        uses: actions/download-artifact@v7
-        with:
-          name: linuxmint-kde-64bit
-          path: /tmp/iso
-          run-id: ${{ matrix.iso }}
-          github-token: ${{ github.token }}
-
-      - name: Frissítőcsomag
-        if: matrix.mod == 'frissites'
-        run: curl -fsSL -o proba/mint-kde-desktop.deb https://raw.githubusercontent.com/matem280/mint-kde-iso/frissites/mint-kde-desktop.deb
+      - name: A hivatalos Mint letöltése
+        run: |
+          mkdir /tmp/iso && cd /tmp/iso
+          curl -fsSL --retry 5 -O https://mirrors.edge.kernel.org/linuxmint/stable/27/linuxmint-27-cinnamon-64bit.iso
+          curl -fsSL --retry 5 https://mirrors.edge.kernel.org/linuxmint/stable/27/sha256sum.txt | grep cinnamon | sha256sum -c
+          cp "$GITHUB_WORKSPACE/mint-kde-iso.sh" "$GITHUB_WORKSPACE/proba/atalakit.sh"
 
       - name: Próba
-        run: python3 -u proba/proba.py /tmp/iso/linuxmint-kde-64bit.iso /tmp/kepek
+        run: python3 -u proba/proba.py /tmp/iso/linuxmint-27-cinnamon-64bit.iso /tmp/kepek
 
       - name: Képernyőképek
         if: always()

@@ -4,7 +4,7 @@ exec > /dev/ttyS0 2>&1
 D=$(dirname "$(readlink -f "$0")")
 mark() { echo "MARK $1"; sleep "${2:-4}"; }
 U=$(id -nu 1000 2>/dev/null || id -nu 999)
-P=$(pgrep -u "$U" -x plasmashell | head -1)
+P=$(pgrep -u "$U" -x 'plasmashell|cinnamon' | head -1)
 as_user() {
     local e=()
     mapfile -d '' e < "/proc/$P/environ"
@@ -23,7 +23,7 @@ grep -rlE "Desktop.*live-installer|live-installer.desktop" /usr/share/initramfs-
 df -h / /cdrom; free -m
 mark live-asztal
 
-[ -e "$D/mint-kde-desktop.deb" ] && GYORS=1
+{ [ -e "$D/mint-kde-desktop.deb" ] || [ -e "$D/atalakit.sh" ]; } && GYORS=1
 for app in ${GYORS:+mintwelcome} ${GYORS:-mintupdate mintinstall mintdrivers mintwelcome mintreport webapp-manager timeshift-launcher}; do
     [ "$app" = 1 ] && continue
     command -v "$app" > /dev/null || { echo "NINCS: $app"; continue; }
@@ -58,7 +58,7 @@ mkdir -p /m; mount /dev/vda2 /m && {
     install -m 755 "$D/telepitett.sh" /m/opt/telepitett.sh
     printf '[Desktop Entry]\nType=Application\nName=proba\nExec=/opt/telepitett.sh\n' > /m/home/proba/.config/autostart/proba.desktop
     chown 1000:1000 /m/home/proba/.config/autostart/proba.desktop
-    cp "$D/mint-kde-desktop.deb" /m/opt/ 2>/dev/null
+    cp "$D/mint-kde-desktop.deb" "$D/atalakit.sh" /m/opt/ 2>/dev/null
     echo "== GRUB"; grep -E "^(menuentry|submenu)" /m/boot/grub/grub.cfg | cut -c1-90
     umount /m
 }

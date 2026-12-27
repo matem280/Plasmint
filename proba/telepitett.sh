@@ -12,7 +12,31 @@ if [ -e /opt/mint-kde-desktop.deb ] && [ ! -e /opt/frissitve ]; then
     echo zebra | sudo -S systemctl poweroff
     exit
 fi
+if [ -e /opt/atalakit.sh ] && [ ! -e /opt/atalakitva ]; then
+    mark regi-asztal
+    echo "asztal=$XDG_CURRENT_DESKTOP munkamenet=$XDG_SESSION_TYPE terminál=$(readlink -f /etc/alternatives/x-terminal-emulator)"
+    echo "== NEMLEGES VÁLASZ"; { echo zebra; echo nem; } | sudo -S bash /opt/atalakit.sh --installed 2>&1 | tail -8
+    echo zebra | sudo -S touch /opt/atalakitva
+    echo zebra | sudo -S chmod 666 /dev/ttyS0
+    echo "== ÁTALAKÍTÁS"; date
+    setsid x-terminal-emulator -e bash -c 'echo zebra | sudo -S bash /opt/atalakit.sh --installed --yes; sleep 600' > /tmp/term.log 2>&1 < /dev/null &
+    sleep 45; mark atalakitas-kozben
+    # Közben "véletlenül" bezárul a terminál.
+    pkill -f 'atalakit.sh --installed --yes'; pkill -x 'gnome-terminal-.*|velocitty'; sleep 5
+    systemctl is-active mint-kde-convert
+    for i in $(seq 240); do systemctl is-active -q mint-kde-convert || break; sleep 5; done
+    date; ls -la /etc/sudoers.d /usr/sbin/policy-rc.d 2>&1 | tail -3
+    grep -E '^==>|\[!\]|HIBA|^E:|^W:|dpkg: |upgraded, |rror' /var/log/mint-kde.log | cut -c1-300
+    echo "-- a napló vége"; tail -25 /var/log/mint-kde.log | cut -c1-400
+    mark atalakitas-utan 6
+    mark atalakitas-kesz 5
+    echo zebra | sudo -S systemctl poweroff || systemctl poweroff
+    exit
+fi
 echo "== TELEPÍTETT RENDSZER"
+env | grep -E '^(QT_|GTK_|XCURSOR|XDG_DATA|XDG_CONFIG)'; grep -hE 'theme' ~/.config/gtk-3.0/settings.ini ~/.gtkrc-2.0 2>/dev/null; gsettings get org.gnome.desktop.interface gtk-theme; gsettings get org.gnome.desktop.interface icon-theme
+echo "bennmaradt: $(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' | awk '$1=="ii"{print $2}' | grep -E '^(cinnamon|nemo|muffin|mint-|gnome-keyring|xapp|xed|xviewer|xreader)' | tr '\n' ' ')"
+echo "asztali automatikus indítás: $(ls /etc/xdg/autostart | tr '\n' ' ')"
 echo "munkamenet=$XDG_SESSION_TYPE asztal=$XDG_CURRENT_DESKTOP nyelv=$LANG"
 echo "kiosztás: $(qdbus6 org.kde.keyboard /Layouts org.kde.KeyboardLayouts.getLayout 2>&1) / $(localectl status 2>&1 | tr '\n' ' ')"
 echo "== hibás szolgáltatások"; systemctl --failed --no-legend --plain; systemctl --user --failed --no-legend --plain

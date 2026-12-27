@@ -140,8 +140,8 @@ def installed(name, end):
     vm.key("ret")
     time.sleep(12)
     vm.shot(name + "-belepes-utan")
-    ok = vm.follow(end, 700)
-    if end == "frissites-kesz" and ok:
+    ok = vm.follow(end, 700 if name != "regi" else 1900)
+    if name == "regi" and ok:
         try:
             vm.proc.wait(90)
         except subprocess.TimeoutExpired:
@@ -153,5 +153,7 @@ def installed(name, end):
 
 
 if os.path.exists(os.path.join(HERE, "mint-kde-desktop.deb")) and not installed("regi", "frissites-kesz"):
+    sys.exit(1)
+if os.path.exists(os.path.join(HERE, "atalakit.sh")) and not installed("regi", "atalakitas-kesz"):
     sys.exit(1)
 sys.exit(0 if installed("telepitett", "telepitett-kesz") else 1)
